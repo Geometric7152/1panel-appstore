@@ -1,0 +1,11 @@
+additionalProperties:
+  key: edgeever
+  name: EdgeEver
+  tags:
+    - Tool
+  shortDescZh: EdgeEver 自托管服务
+  shortDescEn: EdgeEver self-hosted service
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  github: https://github.com/tianma-if/edgeever
