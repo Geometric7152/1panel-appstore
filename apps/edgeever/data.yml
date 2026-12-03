@@ -3,10 +3,10 @@ additionalProperties:
   name: EdgeEver
   tags:
     - Tool
-  shortDescZh: EdgeEver 自托管服务
-  shortDescEn: EdgeEver self-hosted service
+  shortDescZh: AI 原生开源笔记，印象笔记与 Obsidian 替代方案
+  shortDescEn: AI-native open-source note app & Evernote/Obsidian alternative
   type: tool
   crossVersionUpdate: true
   limit: 0
   github: https://github.com/tianma-if/edgeever
-  website: https://github.com/tianma-if/edgeever
+  website: https://edgeever.org
