@@ -8,7 +8,7 @@ services:
     networks:
       - 1panel-network
     ports:
-      - ${EDGE_EVER_PORT}:8787
+      - ${PANEL_APP_PORT_HTTP}:8787
     environment:
       EDGE_EVER_AUTH_USERNAME: ${EDGE_EVER_AUTH_USERNAME}
       EDGE_EVER_AUTH_PASSWORD: ${EDGE_EVER_AUTH_PASSWORD}
