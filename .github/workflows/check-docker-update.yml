@@ -1,0 +1,162 @@
+name: Auto Update All 1Panel Apps
+
+on:
+  schedule:
+    # 每天北京时间 08:00 (UTC 00:00) 检测一次
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-apps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan all apps and check Docker updates
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          KEEP_VERSIONS=3   # 每个应用最多保留的历史版本目录数（不含 latest）
+          UPDATED=0
+          COMMIT_MSGS=()
+
+          for APP_DIR in apps/*; do
+            [ -d "${APP_DIR}" ] || continue
+            APP_KEY=$(basename "${APP_DIR}")
+
+            # 放置 .no-auto-update 空文件可跳过特定应用
+            if [ -f "${APP_DIR}/.no-auto-update" ]; then
+              echo "[${APP_KEY}] 存在 .no-auto-update，跳过。"
+              continue
+            fi
+
+            # 选取基准模板目录：优先取最新语义版本 -> 其次最新日期版本 -> 最后 latest
+            LATEST_SEMVER_DIR=$(find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d -regextype posix-extended -regex '.*/[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+            LATEST_ANY_DIR=$(find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name "latest" | sort -V | tail -n 1)
+
+            if [ -n "${LATEST_SEMVER_DIR}" ]; then
+              TEMPLATE_DIR="${LATEST_SEMVER_DIR}"
+            elif [ -n "${LATEST_ANY_DIR}" ]; then
+              TEMPLATE_DIR="${LATEST_ANY_DIR}"
+            elif [ -d "${APP_DIR}/latest" ]; then
+              TEMPLATE_DIR="${APP_DIR}/latest"
+            else
+              echo "[${APP_KEY}] 未找到任何版本目录，跳过。"
+              continue
+            fi
+
+            COMPOSE_FILE="${TEMPLATE_DIR}/docker-compose.yml"
+            if [ ! -f "${COMPOSE_FILE}" ]; then
+              echo "[${APP_KEY}] 缺少 docker-compose.yml，跳过。"
+              continue
+            fi
+
+            # 优先提取与 APP_KEY 同名 service 下的 image，找不到再提取第一个 image
+            FULL_IMAGE=$(awk -v svc="${APP_KEY}:" '
+              $1 == svc { in_svc=1; next }
+              in_svc && /^  [a-zA-Z0-9_-]+:/ { in_svc=0 }
+              in_svc && $1 == "image:" { print $2; exit }
+            ' "${COMPOSE_FILE}" | tr -d "\"'")
+
+            if [ -z "${FULL_IMAGE}" ]; then
+              FULL_IMAGE=$(grep -E '^\s*image:' "${COMPOSE_FILE}" | head -n 1 | sed -E 's/^\s*image:\s*["'\'']?([^"'\''[:space:]]+)["'\'']?.*$/\1/')
+            fi
+
+            IMAGE="${FULL_IMAGE%%:*}"
+            if [ -z "${IMAGE}" ]; then
+              echo "[${APP_KEY}] 未解析到 image 地址，跳过。"
+              continue
+            fi
+
+            # 短镜像名自动补全 docker.io/ 供 skopeo 查询
+            if [[ "${IMAGE}" != *.*/* ]]; then
+              if [[ "${IMAGE}" == */* ]]; then
+                SKOPEO_IMAGE="docker.io/${IMAGE}"
+              else
+                SKOPEO_IMAGE="docker.io/library/${IMAGE}"
+              fi
+            else
+              SKOPEO_IMAGE="${IMAGE}"
+            fi
+
+            echo "正在检查 [${APP_KEY}] -> ${SKOPEO_IMAGE} ..."
+
+            # 1. 优先匹配语义化版本 Tag（如 v2.39.0 或 2.39.0）
+            RAW_TAG=$(skopeo list-tags "docker://${SKOPEO_IMAGE}" 2>/dev/null \
+              | jq -r '.Tags[]?' \
+              | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' \
+              | sort -V \
+              | tail -n 1 || true)
+
+            if [ -n "${RAW_TAG}" ]; then
+              DIR_VER="${RAW_TAG#v}"
+              if [ -d "${APP_DIR}/${DIR_VER}" ]; then
+                echo "[${APP_KEY}] 已是最新版本 ${DIR_VER}，无需更新。"
+                continue
+              fi
+
+              echo "[${APP_KEY}] 发现新版本 ${RAW_TAG} -> 创建目录 ${APP_DIR}/${DIR_VER}"
+              mkdir -p "${APP_DIR}/${DIR_VER}"
+              cp -r "${TEMPLATE_DIR}/." "${APP_DIR}/${DIR_VER}/"
+              sed -i -E "s|(${IMAGE}):[^[:space:]\"']+|\1:${RAW_TAG}|g" "${APP_DIR}/${DIR_VER}/docker-compose.yml"
+
+              # 若旧模板是 latest 且这是首次转入版本号管理，可按需保留或清理
+              UPDATED=1
+              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
+            else
+              # 2. 若上游不发语义化版本 Tag，则检测 :latest 的 Digest 变化
+              echo "[${APP_KEY}] 无语义化版本 Tag，检测 :latest Digest 变化..."
+              NEW_DIGEST=$(skopeo inspect --format '{{.Digest}}' "docker://${SKOPEO_IMAGE}:latest" 2>/dev/null || true)
+              if [ -z "${NEW_DIGEST}" ]; then
+                echo "[${APP_KEY}] 无法获取 :latest Digest，跳过。"
+                continue
+              fi
+
+              STATE_FILE="${APP_DIR}/.image-digest"
+              OLD_DIGEST=""
+              [ -f "${STATE_FILE}" ] && OLD_DIGEST=$(cat "${STATE_FILE}")
+
+              if [ "${NEW_DIGEST}" = "${OLD_DIGEST}" ]; then
+                echo "[${APP_KEY}] :latest 镜像无变化，跳过。"
+                continue
+              fi
+
+              BASE_VER=$(date -u -d "+8 hours" +%Y%m%d)
+              DIR_VER="${BASE_VER}"
+              IDX=2
+              while [ -d "${APP_DIR}/${DIR_VER}" ]; do
+                DIR_VER="${BASE_VER}-${IDX}"
+                IDX=$((IDX + 1))
+              done
+
+              echo "[${APP_KEY}] :latest 镜像已更新 -> 创建目录 ${APP_DIR}/${DIR_VER}"
+              mkdir -p "${APP_DIR}/${DIR_VER}"
+              cp -r "${TEMPLATE_DIR}/." "${APP_DIR}/${DIR_VER}/"
+              echo "${NEW_DIGEST}" > "${STATE_FILE}"
+              UPDATED=1
+              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
+            fi
+
+            # 自动清理过旧的历史版本目录，只保留最近 KEEP_VERSIONS 个
+            mapfile -t OLD_DIRS < <(find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name "latest" | sort -V | head -n -"${KEEP_VERSIONS}")
+            for OLD_DIR in "${OLD_DIRS[@]}"; do
+              echo "[${APP_KEY}] 清理旧版本目录: ${OLD_DIR}"
+              rm -rf "${OLD_DIR}"
+            done
+          done
+
+          if [ "${UPDATED}" -eq 1 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add apps/
+            SUMMARY=$(IFS=', '; echo "${COMMIT_MSGS[*]}")
+            git commit -m "chore(apps): bump ${SUMMARY}"
+            git push
+          else
+            echo "所有应用均为最新，无变更提交。"
+          fi
