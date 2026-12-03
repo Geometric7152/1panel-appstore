@@ -9,3 +9,4 @@ additionalProperties:
   crossVersionUpdate: true
   limit: 0
   github: https://github.com/tianma-if/edgeever
+  website: https://github.com/tianma-if/edgeever
