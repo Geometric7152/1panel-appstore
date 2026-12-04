@@ -1,0 +1,13 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    command: tunnel --no-autoupdate run --token ${token}
+    labels:
+      createdBy: "Apps"
+    networks:
+      - 1panel-network
+networks:
+  1panel-network:
+    external: true
