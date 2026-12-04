@@ -10,9 +10,9 @@ services:
           cpus: ${CPUS}
           memory: ${MEMORY_LIMIT}
     environment:
-      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${DB_SSLMODE}
       - SIGNUPS_ALLOWED=${SIGNUPS_ALLOWED}
-    image: vaultwarden/server:1.37.5-alpine
+    image: vaultwarden/server:latest
     labels:
       createdBy: Apps
     networks:
