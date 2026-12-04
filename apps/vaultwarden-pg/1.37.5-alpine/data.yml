@@ -42,6 +42,24 @@ additionalProperties:
       labelZh: 数据库密码
       required: true
       type: password
+    - default: prefer
+      edit: true
+      envKey: DB_SSLMODE
+      labelEn: Database SSL Mode
+      labelZh: 数据库加密 (SSL)
+      required: true
+      type: select
+      values:
+        - label: 自动优先 (prefer)
+          value: prefer
+        - label: 强制加密 (require)
+          value: require
+        - label: 校验 CA (verify-ca)
+          value: verify-ca
+        - label: 完整校验 (verify-full)
+          value: verify-full
+        - label: 不加密 (disable)
+          value: disable
     - default: "true"
       edit: true
       envKey: SIGNUPS_ALLOWED
