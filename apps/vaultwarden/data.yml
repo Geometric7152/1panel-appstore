@@ -1,0 +1,24 @@
+name: Vaultwarden (SQLite)
+tags:
+  - Tool
+title: Vaultwarden 密码管理器（本地 SQLite 数据库）
+description: Vaultwarden 密码管理器，使用本地 SQLite 数据库，无需单独部署数据库。
+additionalProperties:
+  key: vaultwarden
+  name: Vaultwarden (SQLite)
+  tags:
+    - Tool
+  shortDescZh: Vaultwarden 密码管理器，使用本地 SQLite 数据库。
+  shortDescEn: Password management service with a local SQLite database
+  versions:
+    - latest
+  type: tool
+  architectures:
+    - amd64
+    - arm64
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://github.com/dani-garcia/vaultwarden
+  github: https://github.com/dani-garcia/vaultwarden
+  document: https://github.com/dani-garcia/vaultwarden/wiki
