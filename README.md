@@ -31,8 +31,6 @@ apps/
 ```bash
 #!/bin/bash
 set -e
-export http_proxy=[http://10.10.10.101:7890](http://10.10.10.101:7890)
-export https_proxy=[http://10.10.10.101:7890](http://10.10.10.101:7890)
 cd /opt
 if [ -d 1panel-apps ]; then
   git -C 1panel-apps pull
@@ -44,8 +42,6 @@ cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
 ```
 
 执行后,到 **应用商店** 点击 **同步本地应用**,即可搜索并安装。
-
-> 脚本开头两行是代理设置,不需要代理的话可以删掉。
 
 ## 新增应用
 
