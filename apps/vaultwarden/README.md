@@ -1,4 +1,4 @@
-# Vaultwarden 本地简易数据库
+# Vaultwarden
 
 Vaultwarden 密码管理器使用内置 SQLite 数据库，数据保存在应用的 `data` 目录中，无需单独部署 PostgreSQL 等数据库服务。
 
