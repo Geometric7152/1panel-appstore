@@ -243,8 +243,6 @@ for APP_DIR in "${APP_ROOT}"/*; do
   if [ "${USE_ALPINE}" -eq 1 ]; then
     if jq -e '(.Tags // []) | index("latest-alpine") != null' <<< "${TAGS_JSON}" >/dev/null; then
       LATEST_DIR_TAG="latest-alpine"
-    elif jq -e '(.Tags // []) | index("alpine") != null' <<< "${TAGS_JSON}" >/dev/null; then
-      LATEST_DIR_TAG="alpine"
     elif jq -e '(.Tags // []) | index("latest") != null' <<< "${TAGS_JSON}" >/dev/null; then
       LATEST_DIR_TAG="latest"
     fi
@@ -254,6 +252,10 @@ for APP_DIR in "${APP_ROOT}"/*; do
       LATEST_DIR_TAG="latest"
     fi
     TAG_PATTERN='^v?[0-9]+\.[0-9]+\.[0-9]+$'
+  fi
+
+  if [ -n "${LATEST_DIR_TAG}" ]; then
+    echo "[${APP_KEY}] Using floating tag ${LATEST_DIR_TAG}."
   fi
 
   RAW_TAG=$(
