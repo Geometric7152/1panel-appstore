@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_ROOT="${APP_ROOT:-apps}"
-KEEP_VERSIONS="${KEEP_VERSIONS:-3}"
+KEEP_VERSIONS="${KEEP_VERSIONS:-6}"
 
 if ! [[ "${KEEP_VERSIONS}" =~ ^[1-9][0-9]*$ ]]; then
   echo "KEEP_VERSIONS must be a positive integer." >&2
