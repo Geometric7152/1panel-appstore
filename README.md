@@ -9,7 +9,6 @@
 | 应用 | 说明 | 默认端口 |
 | --- | --- | --- |
 | [EdgeEver](apps/edgeever) | AI 原生笔记应用与印象笔记 / Obsidian 替代方案。支持全平台瞬时同步、多形态富笔记（多维表格、思维导图、图表、海报）、网页剪藏与原生 MCP。Cloudflare 100% 免费托管或 Docker 自托管。 | 8787 |
-| [Vaultwarden（本地 SQLite）](apps/vaultwarden) | Vaultwarden 密码管理器，使用本地 SQLite 数据库，无需单独部署数据库。 | 8081 |
 | [Vaultwarden (PostgreSQL)](apps/vaultwarden-pg) | Vaultwarden 密码管理器，使用外部 PostgreSQL 数据库。 | 8080 |
 
 ## 目录结构
