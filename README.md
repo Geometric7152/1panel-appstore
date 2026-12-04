@@ -13,6 +13,17 @@
 
 ## 目录结构
 
+```
+apps/
+└── <应用key>/
+    ├── logo.png          # 应用图标,建议 180×180
+    ├── data.yml          # 应用声明
+    ├── README.md         # 应用说明
+    └── <版本号>/
+        ├── data.yml          # 安装表单参数
+        └── docker-compose.yml
+```
+
 ## 使用方法
 
 在服务器的 1Panel 里新建一个 **计划任务**(类型选 Shell 脚本),内容如下:
@@ -20,13 +31,13 @@
 ```bash
 #!/bin/bash
 set -e
-export http_proxy=http://10.10.10.101:7890
-export https_proxy=http://10.10.10.101:7890
+export http_proxy=[http://10.10.10.101:7890](http://10.10.10.101:7890)
+export https_proxy=[http://10.10.10.101:7890](http://10.10.10.101:7890)
 cd /opt
 if [ -d 1panel-apps ]; then
   git -C 1panel-apps pull
 else
-  git clone https://github.com/liangyuan33/1panel-appstore.git 1panel-apps
+  git clone [https://github.com/liangyuan33/1panel-appstore.git](https://github.com/liangyuan33/1panel-appstore.git) 1panel-apps
 fi
 mkdir -p /opt/1panel/resource/apps/local
 cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
