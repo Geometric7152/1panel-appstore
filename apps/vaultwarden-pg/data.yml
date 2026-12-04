@@ -2,13 +2,13 @@ name: Vaultwarden (PostgreSQL)
 tags:
   - Tool
 title: 轻量级 Bitwarden 服务端（PostgreSQL 版）
-description: 使用 PostgreSQL 作为后端数据库的 Vaultwarden 密码管理器
+description: Vaultwarden 密码管理器，使用外部 PostgreSQL 数据库。
 additionalProperties:
   key: vaultwarden-pg
   name: Vaultwarden (PostgreSQL)
   tags:
     - Tool
-  shortDescZh: 连接外部 PostgreSQL 数据库的开源密码管理服务
+  shortDescZh: Vaultwarden 密码管理器，使用外部 PostgreSQL 数据库。
   shortDescEn: Password management service with external PostgreSQL
   versions:
     - 1.37.5-alpine
