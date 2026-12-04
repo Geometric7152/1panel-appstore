@@ -17,6 +17,7 @@ additionalProperties:
   architectures:
     - amd64
     - arm64
+    - arm
   crossVersionUpdate: true
   limit: 0
   recommend: 0
