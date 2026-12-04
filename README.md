@@ -9,19 +9,9 @@
 | 应用 | 说明 | 默认端口 |
 | --- | --- | --- |
 | [EdgeEver](apps/edgeever) | EdgeEver 自托管服务 | 8787 |
+| [Vaultwarden (PostgreSQL)](apps/vaultwarden-pg) | 连接外部 PostgreSQL 数据库的开源密码管理服务 | 8080 |
 
 ## 目录结构
-
-```
-apps/
-└── <应用key>/
-    ├── logo.png          # 应用图标,建议 180×180
-    ├── data.yml          # 应用声明
-    ├── README.md         # 应用说明
-    └── <版本号>/
-        ├── data.yml          # 安装表单参数
-        └── docker-compose.yml
-```
 
 ## 使用方法
 
