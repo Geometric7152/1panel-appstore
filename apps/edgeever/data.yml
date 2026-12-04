@@ -3,6 +3,7 @@ additionalProperties:
   versions:
     - latest
     - 2.39.0
+    - 2.40.0
   name: EdgeEver
   tags:
     - Tool

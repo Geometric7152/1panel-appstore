@@ -1,0 +1,26 @@
+additionalProperties:
+  formFields:
+    - default: 8787
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: admin
+      edit: true
+      envKey: EDGE_EVER_AUTH_USERNAME
+      labelEn: Username
+      labelZh: 用户名
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: EDGE_EVER_AUTH_PASSWORD
+      labelEn: Password
+      labelZh: 密码
+      random: true
+      required: true
+      rule: paramComplexity
+      type: password

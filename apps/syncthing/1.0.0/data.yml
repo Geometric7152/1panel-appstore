@@ -1,0 +1,23 @@
+additionalProperties:
+  formFields:
+    - default: 8384
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Web GUI Port
+      labelZh: Web GUI 端口
+      required: true
+      type: number
+    - default: 1000
+      edit: true
+      envKey: PUID
+      labelEn: User ID
+      labelZh: 运行用户 ID
+      required: true
+      type: number
+    - default: 1000
+      edit: true
+      envKey: PGID
+      labelEn: Group ID
+      labelZh: 运行用户组 ID
+      required: true
+      type: number
