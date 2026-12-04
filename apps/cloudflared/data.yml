@@ -5,11 +5,12 @@ title: Cloudflare Tunnel 客户端
 description: Cloudflare Tunnel 客户端
 additionalProperties:
   key: cloudflared
+  versions:
+    - latest
+    - 2026.12.0
   name: cloudflared
   tags:
     - Tool
-  versions:
-    - 2026.12.0
   shortDescZh: Cloudflare Tunnel 客户端
   shortDescEn: Cloudflare Tunnel client
   type: tool

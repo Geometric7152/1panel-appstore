@@ -5,14 +5,14 @@ title: 兼容 Bitwarden 客户端的轻量自托管密码服务（PostgreSQL）
 description: 使用外部 PostgreSQL 的 Vaultwarden 自托管服务端；该项目并非 Bitwarden 官方服务器。
 additionalProperties:
   key: vaultwarden-pg
+  versions:
+    - latest
+    - 1.37.5-alpine
   name: Vaultwarden (PostgreSQL)
   tags:
     - Tool
   shortDescZh: 兼容 Bitwarden 客户端的轻量密码服务，使用外部 PostgreSQL。
   shortDescEn: Lightweight Bitwarden-compatible server backed by external PostgreSQL.
-  versions:
-    - latest
-    - 1.37.5-alpine
   type: tool
   architectures:
     - amd64
