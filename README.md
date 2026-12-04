@@ -48,12 +48,12 @@ cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
 
 1. 在 `apps/` 下新建以应用 key 命名的文件夹。
 2. 放入 `logo.png`、`data.yml`、`README.md`。
-3. 新建版本文件夹(本仓库统一使用 `latest`),放入 `data.yml` 和 `docker-compose.yml`。
+3. 新建版本文件夹(名称与镜像标签一致,如 `latest` 或具体版本号),放入 `data.yml` 和 `docker-compose.yml`。
 4. 提交后,在服务器上重新执行同步任务。
 
 ## 编写约定
 
-- 镜像统一使用 `latest` 标签,版本文件夹也命名为 `latest`。
+- 镜像标签与版本文件夹名保持一致。
 - Web 访问端口的变量名使用 `PANEL_APP_PORT_HTTP`,这样已安装列表里才会显示端口和跳转按钮。
 - 容器接入 `1panel-network` 网络。
 - 密码等敏感信息不要写进仓库,通过安装表单填写。

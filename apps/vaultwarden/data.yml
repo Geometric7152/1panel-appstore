@@ -11,7 +11,7 @@ additionalProperties:
   shortDescZh: Vaultwarden 密码管理器，使用本地 SQLite 数据库。
   shortDescEn: Password management service with a local SQLite database
   versions:
-    - latest
+    - 1.37.5-alpine
   type: tool
   architectures:
     - amd64

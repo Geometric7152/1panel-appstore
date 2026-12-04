@@ -11,7 +11,7 @@ services:
           memory: ${MEMORY_LIMIT}
     environment:
       - SIGNUPS_ALLOWED=${SIGNUPS_ALLOWED}
-    image: vaultwarden/server:latest
+    image: vaultwarden/server:1.37.5-alpine
     labels:
       createdBy: Apps
     networks:
