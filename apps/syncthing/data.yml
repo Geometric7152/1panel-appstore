@@ -1,0 +1,25 @@
+name: Syncthing
+tags:
+  - Tool
+title: 跨设备点对点文件同步
+description: 在个人设备之间持续同步文件，数据由用户自己的设备保存和传输。
+additionalProperties:
+  key: syncthing
+  versions:
+    - latest
+    - 2.1.7
+  name: Syncthing
+  tags:
+    - Tool
+  shortDescZh: 在个人设备之间持续同步文件。
+  shortDescEn: Continuous file synchronization between your own devices.
+  type: tool
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://syncthing.net
+  github: https://github.com/syncthing/syncthing

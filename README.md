@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | [EdgeEver](apps/edgeever) | 自托管笔记与知识管理工作区，支持多端同步、网页剪藏及 AI/MCP 协作。 | 8787 |
 | [cloudflared](apps/cloudflared) | Cloudflare Tunnel 客户端，通过令牌连接 Cloudflare Tunnel。 | 无（出站隧道） |
+| [Syncthing](apps/syncthing) | 跨设备点对点文件同步。 | 8384 |
 | [Vaultwarden (PostgreSQL)](apps/vaultwarden-pg) | 兼容 Bitwarden 客户端的轻量自托管密码服务，需连接外部 PostgreSQL。 | 8080 |
 
 ## 目录结构
