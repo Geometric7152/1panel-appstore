@@ -25,15 +25,21 @@ jobs:
           UPDATED=0
           COMMIT_MSGS=()
 
-          # 同步最新目录内容到 apps/<app>/latest，并确保 data.yml 包含 latest
+          # 同步最新目录内容到 apps/<app>/latest，按需替换镜像 Tag（如 latest），并确保 data.yml 包含 latest
           ensure_latest() {
             local app_dir="$1"
             local src_dir="$2"
+            local image="$3"
+            local latest_tag="$4"
             local app_meta="${app_dir}/data.yml"
 
             rm -rf "${app_dir}/latest"
             mkdir -p "${app_dir}/latest"
             cp -r "${src_dir}/." "${app_dir}/latest/"
+
+            if [ -n "${latest_tag}" ] && [ -f "${app_dir}/latest/docker-compose.yml" ]; then
+              sed -i -E "s|(${image}):[^[:space:]\"']+|\1:${latest_tag}|g" "${app_dir}/latest/docker-compose.yml"
+            fi
 
             if [ -f "${app_meta}" ] && grep -qE '^\s*versions:' "${app_meta}"; then
               if ! grep -qE "^\s*-\s*['\"]?latest['\"]?\s*$" "${app_meta}"; then
@@ -125,13 +131,18 @@ jobs:
                 | tail -n 1 || true)
             fi
 
+            # vaultwarden-pg 的 latest 目录使用 :latest 标签，其余应用沿用源目录标签
+            LATEST_DIR_TAG=""
+            if [ "${APP_KEY}" = "vaultwarden-pg" ]; then
+              LATEST_DIR_TAG="latest"
+            fi
+
             if [ -n "${RAW_TAG}" ]; then
               DIR_VER="${RAW_TAG#v}"
               if [ -d "${APP_DIR}/${DIR_VER}" ]; then
-                # 即使无需升级版本号，若缺少 latest 目录则额外补齐
                 if [ ! -d "${APP_DIR}/latest" ]; then
                   echo "[${APP_KEY}] 补齐额外 latest 目录 -> ${APP_DIR}/latest"
-                  ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
+                  ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}" "${IMAGE}" "${LATEST_DIR_TAG}"
                   UPDATED=1
                   COMMIT_MSGS+=("${APP_KEY} (add latest)")
                 else
@@ -154,7 +165,7 @@ jobs:
               fi
 
               # 额外同步到 latest 目录
-              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
+              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}" "${IMAGE}" "${LATEST_DIR_TAG}"
 
               UPDATED=1
               COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
@@ -174,7 +185,7 @@ jobs:
               if [ "${NEW_DIGEST}" = "${OLD_DIGEST}" ]; then
                 if [ ! -d "${APP_DIR}/latest" ]; then
                   echo "[${APP_KEY}] 补齐额外 latest 目录 -> ${APP_DIR}/latest"
-                  ensure_latest "${APP_DIR}" "${TEMPLATE_DIR}"
+                  ensure_latest "${APP_DIR}" "${TEMPLATE_DIR}" "${IMAGE}" "${LATEST_DIR_TAG}"
                   UPDATED=1
                   COMMIT_MSGS+=("${APP_KEY} (add latest)")
                 else
@@ -200,7 +211,7 @@ jobs:
               echo "${NEW_DIGEST}" > "${STATE_FILE}"
 
               # 额外同步到 latest 目录
-              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
+              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}" "${IMAGE}" "${LATEST_DIR_TAG}"
 
               UPDATED=1
               COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
