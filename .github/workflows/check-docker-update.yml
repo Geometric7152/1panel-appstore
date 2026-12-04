@@ -2,8 +2,8 @@ name: Auto Update All 1Panel Apps
 
 on:
   schedule:
-    # GitHub Actions uses UTC; 06:00 UTC is 14:00 in Beijing.
-    - cron: '0 6 * * *'
+    # GitHub Actions uses UTC; 06:10 UTC is 14:10 in Beijing.
+    - cron: '10 6 * * *'
   workflow_dispatch:
 
 permissions:
