@@ -7,59 +7,47 @@ additionalProperties:
       labelZh: 访问端口
       required: true
       type: number
-    - default: sqlite
-      edit: true
-      envKey: DB_TYPE
-      labelEn: Database Type
-      labelZh: 数据库类型（二选一）
-      required: true
-      type: select
-      values:
-        - label: SQLite（本地简易数据库）
-          value: sqlite
-        - label: PostgreSQL（本地 1Panel PG 或远程 PG）
-          value: postgresql
     - default: postgresql
       edit: true
       envKey: DB_HOST
       labelEn: Database Host
-      labelZh: 数据库地址（选 PG 时填容器名/IP/域名）
-      required: false
+      labelZh: 数据库地址（容器名或IP）
+      required: true
       type: text
     - default: 5432
       edit: true
       envKey: DB_PORT
       labelEn: Database Port
-      labelZh: 数据库端口（选 PG 时填写）
-      required: false
+      labelZh: 数据库端口
+      required: true
       type: number
     - default: vaultwarden
       edit: true
       envKey: DB_NAME
       labelEn: Database Name
-      labelZh: 数据库名称（选 PG 时填写）
-      required: false
+      labelZh: 数据库名称
+      required: true
       type: text
     - default: vaultwarden
       edit: true
       envKey: DB_USER
       labelEn: Database User
-      labelZh: 数据库用户名（选 PG 时填写）
-      required: false
+      labelZh: 数据库用户名
+      required: true
       type: text
     - default: ""
       edit: true
       envKey: DB_PASSWORD
       labelEn: Database Password
-      labelZh: 数据库密码（选 PG 时填写）
-      required: false
+      labelZh: 数据库密码
+      required: true
       type: password
     - default: prefer
       edit: true
       envKey: DB_SSLMODE
       labelEn: Database SSL Mode
       labelZh: 数据库加密 (SSL)
-      required: false
+      required: true
       type: select
       values:
         - label: 自动优先 (prefer)
