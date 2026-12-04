@@ -57,16 +57,22 @@ PY
 sync_versions() {
   local app_dir="$1"
   local app_meta="${app_dir}/data.yml"
+  local floating_version="latest"
   local versions_text
   local temp_file
   local -a version_dirs=()
 
   [ -f "${app_meta}" ] || return 0
 
+  if [ -d "${app_dir}/latest-alpine" ]; then
+    floating_version="latest-alpine"
+  fi
+
   mapfile -t version_dirs < <(
-    find "${app_dir}" -mindepth 1 -maxdepth 1 -type d ! -name latest -printf '%f\n' | sort -V
+    find "${app_dir}" -mindepth 1 -maxdepth 1 -type d \
+      ! -name latest ! -name latest-alpine -printf '%f\n' | sort -V
   )
-  versions_text="latest"
+  versions_text="${floating_version}"
   for version in "${version_dirs[@]}"; do
     versions_text+=$'\n'"${version}"
   done
@@ -119,7 +125,8 @@ cleanup_old_versions() {
   local -a old_dirs=()
 
   mapfile -t old_dirs < <(
-    find "${app_dir}" -mindepth 1 -maxdepth 1 -type d ! -name latest -printf '%p\n' \
+    find "${app_dir}" -mindepth 1 -maxdepth 1 -type d \
+      ! -name latest ! -name latest-alpine -printf '%p\n' \
       | sort -V \
       | head -n -"${KEEP_VERSIONS}" || true
   )
@@ -134,8 +141,19 @@ ensure_latest() {
   local src_dir="$2"
   local image="$3"
   local latest_tag="$4"
-  local latest_dir="${app_dir}/latest"
+  local latest_dir_name="latest"
+  local obsolete_dir_name="latest-alpine"
 
+  if [ "${latest_tag}" = "latest-alpine" ] || {
+    [ -z "${latest_tag}" ] && [ -d "${app_dir}/latest-alpine" ]
+  }; then
+    latest_dir_name="latest-alpine"
+    obsolete_dir_name="latest"
+  fi
+  local latest_dir="${app_dir}/${latest_dir_name}"
+  local obsolete_dir="${app_dir}/${obsolete_dir_name}"
+
+  rm -rf "${obsolete_dir}"
   rm -rf "${latest_dir}"
   mkdir -p "${latest_dir}"
   cp -r "${src_dir}/." "${latest_dir}/"
@@ -164,13 +182,16 @@ for APP_DIR in "${APP_ROOT}"/*; do
       -regex '.*/[0-9]+\.[0-9]+\.[0-9]+(-alpine)?$' | sort -V | tail -n 1
   )
   LATEST_ANY_DIR=$(
-    find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name latest | sort -V | tail -n 1
+    find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d \
+      ! -name latest ! -name latest-alpine | sort -V | tail -n 1
   )
 
   if [ -n "${LATEST_SEMVER_DIR}" ]; then
     TEMPLATE_DIR="${LATEST_SEMVER_DIR}"
   elif [ -n "${LATEST_ANY_DIR}" ]; then
     TEMPLATE_DIR="${LATEST_ANY_DIR}"
+  elif [ -d "${APP_DIR}/latest-alpine" ]; then
+    TEMPLATE_DIR="${APP_DIR}/latest-alpine"
   elif [ -d "${APP_DIR}/latest" ]; then
     TEMPLATE_DIR="${APP_DIR}/latest"
   else
@@ -199,8 +220,8 @@ for APP_DIR in "${APP_ROOT}"/*; do
     continue
   fi
 
-  if [ ! -d "${APP_DIR}/latest" ]; then
-    echo "[${APP_KEY}] Creating missing latest directory from ${TEMPLATE_DIR}."
+  if [ ! -d "${APP_DIR}/latest" ] && [ ! -d "${APP_DIR}/latest-alpine" ]; then
+    echo "[${APP_KEY}] Creating missing floating version directory from ${TEMPLATE_DIR}."
     ensure_latest "${APP_DIR}" "${TEMPLATE_DIR}" "" ""
   fi
 
