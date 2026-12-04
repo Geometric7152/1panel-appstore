@@ -1,0 +1,74 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: HTTP Port
+      labelZh: 访问端口
+      required: true
+      type: number
+    - default: postgresql
+      edit: true
+      envKey: DB_HOST
+      labelEn: Database Host
+      labelZh: 数据库地址（容器名或IP）
+      required: true
+      type: text
+    - default: 5432
+      edit: true
+      envKey: DB_PORT
+      labelEn: Database Port
+      labelZh: 数据库端口
+      required: true
+      type: number
+    - default: vaultwarden
+      edit: true
+      envKey: DB_NAME
+      labelEn: Database Name
+      labelZh: 数据库名称
+      required: true
+      type: text
+    - default: vaultwarden
+      edit: true
+      envKey: DB_USER
+      labelEn: Database User
+      labelZh: 数据库用户名
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: DB_PASSWORD
+      labelEn: Database Password
+      labelZh: 数据库密码
+      required: true
+      type: password
+    - default: prefer
+      edit: true
+      envKey: DB_SSLMODE
+      labelEn: Database SSL Mode
+      labelZh: 数据库加密 (SSL)
+      required: true
+      type: select
+      values:
+        - label: 自动优先 (prefer)
+          value: prefer
+        - label: 强制加密 (require)
+          value: require
+        - label: 校验 CA (verify-ca)
+          value: verify-ca
+        - label: 完整校验 (verify-full)
+          value: verify-full
+        - label: 不加密 (disable)
+          value: disable
+    - default: "true"
+      edit: true
+      envKey: SIGNUPS_ALLOWED
+      labelEn: Allow Signups
+      labelZh: 允许注册新用户
+      required: true
+      type: select
+      values:
+        - label: 允许
+          value: "true"
+        - label: 禁止
+          value: "false"
