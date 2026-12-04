@@ -1,0 +1,20 @@
+name: Vaultwarden (PostgreSQL)
+tags:
+  - 安全
+  - 工具
+title: 轻量级 Bitwarden 服务端（PostgreSQL 版）
+description: 使用 PostgreSQL 作为后端数据库的 Vaultwarden 密码管理器
+additionalProperties:
+  key: vaultwarden-pg
+  name: Vaultwarden (PostgreSQL)
+  versions:
+    - 1.37.5-alpine
+  type: tool
+  architectures:
+    - amd64
+    - arm64
+  crossVersionUpdate: true
+  limit: 0
+  website: https://github.com/dani-garcia/vaultwarden
+  github: https://github.com/dani-garcia/vaultwarden
+  document: https://github.com/dani-garcia/vaultwarden/wiki/Using-the-PostgreSQL-Backend
