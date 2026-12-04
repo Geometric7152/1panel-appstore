@@ -25,20 +25,15 @@ jobs:
           UPDATED=0
           COMMIT_MSGS=()
 
-          sync_latest_dir() {
+          # 同步最新目录内容到 apps/<app>/latest，并确保 data.yml 包含 latest
+          ensure_latest() {
             local app_dir="$1"
-            local source_dir="$2"
-            local image="$3"
-            local tag_ref="$4"
+            local src_dir="$2"
             local app_meta="${app_dir}/data.yml"
 
             rm -rf "${app_dir}/latest"
             mkdir -p "${app_dir}/latest"
-            cp -r "${source_dir}/." "${app_dir}/latest/"
-
-            if [ -n "${tag_ref}" ] && [ -f "${app_dir}/latest/docker-compose.yml" ]; then
-              sed -i -E "s|(${image}):[^[:space:]\"']+|\1:${tag_ref}|g" "${app_dir}/latest/docker-compose.yml"
-            fi
+            cp -r "${src_dir}/." "${app_dir}/latest/"
 
             if [ -f "${app_meta}" ] && grep -qE '^\s*versions:' "${app_meta}"; then
               if ! grep -qE "^\s*-\s*['\"]?latest['\"]?\s*$" "${app_meta}"; then
@@ -130,32 +125,39 @@ jobs:
                 | tail -n 1 || true)
             fi
 
-            APP_META="${APP_DIR}/data.yml"
-
             if [ -n "${RAW_TAG}" ]; then
               DIR_VER="${RAW_TAG#v}"
               if [ -d "${APP_DIR}/${DIR_VER}" ]; then
-                echo "[${APP_KEY}] 已是最新版本 ${DIR_VER}，无需更新。"
+                # 即使无需升级版本号，若缺少 latest 目录则额外补齐
+                if [ ! -d "${APP_DIR}/latest" ]; then
+                  echo "[${APP_KEY}] 补齐额外 latest 目录 -> ${APP_DIR}/latest"
+                  ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
+                  UPDATED=1
+                  COMMIT_MSGS+=("${APP_KEY} (add latest)")
+                else
+                  echo "[${APP_KEY}] 已是最新版本 ${DIR_VER}，无需更新。"
+                fi
                 continue
               fi
 
-              echo "[${APP_KEY}] 发现新版本 ${RAW_TAG} -> 创建目录 ${APP_DIR}/${DIR_VER} 并同步 latest"
+              echo "[${APP_KEY}] 发现新版本 ${RAW_TAG} -> 创建目录 ${APP_DIR}/${DIR_VER}"
               mkdir -p "${APP_DIR}/${DIR_VER}"
               cp -r "${TEMPLATE_DIR}/." "${APP_DIR}/${DIR_VER}/"
               sed -i -E "s|(${IMAGE}):[^[:space:]\"']+|\1:${RAW_TAG}|g" "${APP_DIR}/${DIR_VER}/docker-compose.yml"
 
               # 同步更新外层 data.yml 的 versions 列表（若存在该字段）
+              APP_META="${APP_DIR}/data.yml"
               if [ -f "${APP_META}" ] && grep -qE '^\s*versions:' "${APP_META}"; then
                 if ! grep -qE "^\s*-\s*['\"]?${DIR_VER}['\"]?\s*$" "${APP_META}"; then
                   sed -i -E "/^\s*versions:/a\    - ${DIR_VER}" "${APP_META}"
                 fi
               fi
 
-              # 同步更新额外的 latest 目录（指向最新 Tag）
-              sync_latest_dir "${APP_DIR}" "${APP_DIR}/${DIR_VER}" "${IMAGE}" "${RAW_TAG}"
+              # 额外同步到 latest 目录
+              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
 
               UPDATED=1
-              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER} (latest)")
+              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
             else
               # 2. 若上游不发对应语义化版本 Tag，则检测 :latest Digest 变化
               echo "[${APP_KEY}] 无匹配语义化版本 Tag，检测 :latest Digest 变化..."
@@ -170,7 +172,14 @@ jobs:
               [ -f "${STATE_FILE}" ] && OLD_DIGEST=$(cat "${STATE_FILE}")
 
               if [ "${NEW_DIGEST}" = "${OLD_DIGEST}" ]; then
-                echo "[${APP_KEY}] :latest 镜像无变化，跳过。"
+                if [ ! -d "${APP_DIR}/latest" ]; then
+                  echo "[${APP_KEY}] 补齐额外 latest 目录 -> ${APP_DIR}/latest"
+                  ensure_latest "${APP_DIR}" "${TEMPLATE_DIR}"
+                  UPDATED=1
+                  COMMIT_MSGS+=("${APP_KEY} (add latest)")
+                else
+                  echo "[${APP_KEY}] :latest 镜像无变化，跳过。"
+                fi
                 continue
               fi
 
@@ -185,34 +194,24 @@ jobs:
                 IDX=$((IDX + 1))
               done
 
-              echo "[${APP_KEY}] :latest 镜像已更新 -> 创建目录 ${APP_DIR}/${DIR_VER} 并同步 latest"
+              echo "[${APP_KEY}] :latest 镜像已更新 -> 创建目录 ${APP_DIR}/${DIR_VER}"
               mkdir -p "${APP_DIR}/${DIR_VER}"
               cp -r "${TEMPLATE_DIR}/." "${APP_DIR}/${DIR_VER}/"
               echo "${NEW_DIGEST}" > "${STATE_FILE}"
 
-              if [ -f "${APP_META}" ] && grep -qE '^\s*versions:' "${APP_META}"; then
-                if ! grep -qE "^\s*-\s*['\"]?${DIR_VER}['\"]?\s*$" "${APP_META}"; then
-                  sed -i -E "/^\s*versions:/a\    - ${DIR_VER}" "${APP_META}"
-                fi
-              fi
-
-              # 同步更新额外的 latest 目录（保留模板镜像引用或 :latest）
-              sync_latest_dir "${APP_DIR}" "${APP_DIR}/${DIR_VER}" "${IMAGE}" ""
+              # 额外同步到 latest 目录
+              ensure_latest "${APP_DIR}" "${APP_DIR}/${DIR_VER}"
 
               UPDATED=1
-              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER} (latest)")
+              COMMIT_MSGS+=("${APP_KEY} -> ${DIR_VER}")
             fi
 
             # 自动清理过旧的历史版本目录，只保留最近 KEEP_VERSIONS 个（不含 latest）
-            mapfile -t VER_DIRS < <(find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name "latest" | sort -V)
-            if [ "${#VER_DIRS[@]}" -gt "${KEEP_VERSIONS}" ]; then
-              REMOVE_COUNT=$(( ${#VER_DIRS[@]} - KEEP_VERSIONS ))
-              for ((i = 0; i < REMOVE_COUNT; i++)); do
-                OLD_DIR="${VER_DIRS[$i]}"
-                echo "[${APP_KEY}] 清理旧版本目录: ${OLD_DIR}"
-                rm -rf "${OLD_DIR}"
-              done
-            fi
+            mapfile -t OLD_DIRS < <(find "${APP_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name "latest" | sort -V | head -n -"${KEEP_VERSIONS}" || true)
+            for OLD_DIR in "${OLD_DIRS[@]}"; do
+              echo "[${APP_KEY}] 清理旧版本目录: ${OLD_DIR}"
+              rm -rf "${OLD_DIR}"
+            done
           done
 
           if [ "${UPDATED}" -eq 1 ]; then
