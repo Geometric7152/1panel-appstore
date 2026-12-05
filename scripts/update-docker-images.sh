@@ -313,6 +313,12 @@ for APP_DIR in "${APP_ROOT}"/*; do
       continue
     fi
 
+    if [ -f "${APP_DIR}/.latest-only" ]; then
+      echo "[${APP_KEY}] .latest-only exists; keeping only the latest directory."
+      ensure_latest "${APP_DIR}" "${TEMPLATE_DIR}" "${IMAGE}" "${LATEST_DIR_TAG}"
+      continue
+    fi
+
     if ! NEW_DIGEST=$(skopeo inspect --format '{{.Digest}}' "docker://${SKOPEO_IMAGE}:${LATEST_DIR_TAG}" 2>/dev/null); then
       echo "[${APP_KEY}] Could not inspect ${LATEST_DIR_TAG}; keeping current files."
       continue
