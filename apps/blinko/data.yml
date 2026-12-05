@@ -1,4 +1,4 @@
-name: Blinko
+name: Blinko-local
 tags:
   - 实用工具
 title: Blinko 闪念胶囊
@@ -8,7 +8,7 @@ additionalProperties:
   versions:
     - latest
     - 1.8.9
-  name: Blinko
+  name: Blinko-local
   tags:
     - Tool
   shortDescZh: 开源自托管的个人轻量笔记工具

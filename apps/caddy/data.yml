@@ -1,4 +1,4 @@
-name: Caddy
+name: Caddy-local
 tags:
   - 实用工具
 title: Caddy
@@ -7,7 +7,7 @@ additionalProperties:
   key: caddy
   versions:
     - latest
-  name: Caddy
+  name: Caddy-local
   tags:
     - Tool
   shortDescZh: 集成 Cloudflare DNS 插件的 Caddy HTTPS 服务

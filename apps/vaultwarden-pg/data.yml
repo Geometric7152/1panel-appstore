@@ -1,4 +1,4 @@
-name: Vaultwarden (PostgreSQL)
+name: Vaultwarden-pg-local
 tags:
   - Tool
 title: 兼容 Bitwarden 客户端的轻量自托管密码服务（PostgreSQL）
@@ -8,7 +8,7 @@ additionalProperties:
   versions:
     - latest-alpine
     - 1.37.5-alpine
-  name: Vaultwarden (PostgreSQL)
+  name: Vaultwarden-pg-local
   tags:
     - Tool
   shortDescZh: 兼容 Bitwarden 客户端的轻量密码服务，使用外部 PostgreSQL。

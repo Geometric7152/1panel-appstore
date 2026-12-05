@@ -1,4 +1,4 @@
-name: Syncthing
+name: Syncthing-local
 tags:
   - Tool
 title: 安全、持续地在设备间同步指定文件夹
@@ -9,7 +9,7 @@ additionalProperties:
     - latest
     - 1.0.0
     - 2.1.7
-  name: Syncthing
+  name: Syncthing-local
   tags:
     - Tool
   shortDescZh: 在设备间加密同步指定文件夹，支持局域网发现、跨网络中继和可选版本管理，无需中心云盘。

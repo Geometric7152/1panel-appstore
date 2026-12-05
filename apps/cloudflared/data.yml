@@ -1,4 +1,4 @@
-name: cloudflared
+name: cloudflared-local
 tags:
     - 实用工具
 title: Cloudflare Tunnel 客户端
@@ -8,7 +8,7 @@ additionalProperties:
   versions:
     - latest
     - 2026.12.0
-  name: cloudflared
+  name: cloudflared-local
   tags:
     - Tool
   shortDescZh: Cloudflare Tunnel 客户端

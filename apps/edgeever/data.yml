@@ -4,7 +4,7 @@ additionalProperties:
     - latest
     - 2.39.0
     - 2.40.0
-  name: EdgeEver
+  name: EdgeEver-local
   tags:
     - Tool
   shortDescZh: 自托管笔记与知识管理工作区，支持多端同步、网页剪藏和 AI/MCP 协作。
