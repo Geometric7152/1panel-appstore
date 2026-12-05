@@ -8,6 +8,7 @@
 
 - 支持 WebDAV 协议上传、下载、创建目录及删除文件。
 - 支持通过用户名和 Bcrypt 密码哈希进行 HTTP Basic Auth 鉴权。
+- 支持通过 Cloudflare DNS-01 自动申请和续期 HTTPS 证书。
 - 支持静态文件浏览。
 - 支持 amd64 和 arm64 平台。
 
@@ -18,6 +19,9 @@
 - **WebDAV 端口**：对外访问端口，默认 `8080`。
 - **用户名**：WebDAV 登录用户名。
 - **Bcrypt 密码哈希**：可在任意已运行 Caddy 或 Docker 环境中生成：
+
+- **域名**：已解析到服务器的域名，例如 `dav.example.com`。
+- **Cloudflare API 令牌**：需要具有该域名 Zone:DNS:Edit 权限。
 
 ```bash
 docker run --rm ghcr.io/liangyuan33/caddy-webdav:latest caddy hash-password --plaintext '您的密码'

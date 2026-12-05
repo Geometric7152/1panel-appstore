@@ -1,8 +1,13 @@
 {
 	order webdav before file_server
+	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 }
 
-:80 {
+http://{$WEBDAV_DOMAIN} {
+	redir https://{$WEBDAV_DOMAIN}:{$PANEL_APP_PORT_HTTPS}{uri} permanent
+}
+
+{$WEBDAV_DOMAIN} {
 	root * /srv
 	encode zstd gzip
 

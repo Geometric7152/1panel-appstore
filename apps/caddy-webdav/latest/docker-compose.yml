@@ -6,8 +6,12 @@ services:
     environment:
       WEBDAV_USERNAME: ${WEBDAV_USERNAME}
       WEBDAV_PASSWORD_HASH: ${WEBDAV_PASSWORD_HASH}
+      WEBDAV_DOMAIN: ${WEBDAV_DOMAIN}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+      PANEL_APP_PORT_HTTPS: ${PANEL_APP_PORT_HTTPS}
     ports:
       - ${PANEL_APP_PORT_HTTP}:80
+      - ${PANEL_APP_PORT_HTTPS}:443
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data/srv:/srv

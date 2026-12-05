@@ -7,6 +7,27 @@ additionalProperties:
       labelZh: WebDAV 端口
       required: true
       type: number
+    - default: 8443
+      edit: true
+      envKey: PANEL_APP_PORT_HTTPS
+      labelEn: WebDAV HTTPS Port
+      labelZh: WebDAV HTTPS 端口
+      required: true
+      type: number
+    - default: ""
+      edit: true
+      envKey: WEBDAV_DOMAIN
+      labelEn: Domain
+      labelZh: 域名
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: CLOUDFLARE_API_TOKEN
+      labelEn: Cloudflare API Token
+      labelZh: Cloudflare API 令牌
+      required: true
+      type: password
     - default: ""
       edit: true
       envKey: WEBDAV_USERNAME
