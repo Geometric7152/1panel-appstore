@@ -1,26 +1,19 @@
 additionalProperties:
   formFields:
-    - default: 8080
+    - default: 80
       edit: true
       envKey: PANEL_APP_PORT_HTTP
       labelEn: HTTP Port
       labelZh: HTTP 端口
       required: true
       type: number
-    - default: 8443
+    - default: 443
       edit: true
       envKey: PANEL_APP_PORT_HTTPS
       labelEn: HTTPS Port
       labelZh: HTTPS 端口
       required: true
       type: number
-    - default: ""
-      edit: true
-      envKey: CADDY_DOMAIN
-      labelEn: Domain
-      labelZh: 域名
-      required: true
-      type: text
     - default: ""
       edit: true
       envKey: CLOUDFLARE_API_TOKEN

@@ -4,9 +4,7 @@ services:
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
-      CADDY_DOMAIN: ${CADDY_DOMAIN}
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
-      PANEL_APP_PORT_HTTPS: ${PANEL_APP_PORT_HTTPS}
     ports:
       - ${PANEL_APP_PORT_HTTP}:80
       - ${PANEL_APP_PORT_HTTPS}:443
