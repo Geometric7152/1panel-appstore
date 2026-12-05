@@ -2,14 +2,14 @@ additionalProperties:
   formFields:
     - default: 80
       edit: true
-      envKey: PANEL_APP_PORT_HTTP
+      envKey: HTTP_PORT
       labelEn: HTTP Port
       labelZh: HTTP 端口
       required: true
       type: number
     - default: 443
       edit: true
-      envKey: PANEL_APP_PORT_HTTPS
+      envKey: HTTPS_PORT
       labelEn: HTTPS Port
       labelZh: HTTPS 端口
       required: true
@@ -21,5 +21,3 @@ additionalProperties:
       labelZh: Cloudflare API 令牌
       required: false
       type: password
-    - default: ""
-      edit: true
