@@ -6,8 +6,9 @@ services:
     environment:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
     ports:
-      - ${PANEL_APP_PORT_HTTP}:80
-      - ${PANEL_APP_PORT_HTTPS}:443
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data/srv:/srv

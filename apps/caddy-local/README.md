@@ -12,11 +12,9 @@
 
 ## 配置和使用说明
 
-安装时需要填写：
+HTTP 和 HTTPS 端口固定映射为宿主机 `80:80` 和 `443:443`，并映射 UDP `443` 以支持 HTTP/3。安装前请确保宿主机 `80` 和 `443` 端口未被占用。
 
-- **HTTP 端口**：对外 HTTP 端口，默认 `80`。
-- **HTTPS 端口**：对外 HTTPS 端口，默认 `443`。
-- **Cloudflare API 令牌**：启用 Cloudflare DNS-01 自动 HTTPS 时填写，需要具有对应域名的 Zone:DNS:Edit 权限。
+安装时可填写 **Cloudflare API 令牌**：启用 Cloudflare DNS-01 自动 HTTPS 时填写，需要具有对应域名的 Zone:DNS:Edit 权限。
 
 模板默认通过 HTTP `80` 端口提供静态文件服务。域名和站点规则不作为安装变量设置，请编辑应用目录中的 `Caddyfile` 进行配置。例如：
 

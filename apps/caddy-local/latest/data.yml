@@ -1,19 +1,5 @@
 additionalProperties:
   formFields:
-    - default: 80
-      edit: true
-      envKey: HTTP_PORT
-      labelEn: HTTP Port
-      labelZh: HTTP 端口
-      required: true
-      type: number
-    - default: 443
-      edit: true
-      envKey: HTTPS_PORT
-      labelEn: HTTPS Port
-      labelZh: HTTPS 端口
-      required: true
-      type: number
     - default: ""
       edit: true
       envKey: CLOUDFLARE_API_TOKEN
