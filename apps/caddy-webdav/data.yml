@@ -2,7 +2,7 @@ name: Caddy WebDAV
 tags:
   - 实用工具
 title: Caddy WebDAV
-description: 基于 Caddy 的轻量化 WebDAV 文件服务
+description: 基于自建 Caddy 镜像，集成 WebDAV 与 Cloudflare DNS 插件，支持用户名密码鉴权及 DNS-01 自动 HTTPS 证书
 additionalProperties:
   key: caddy-webdav
   versions:
@@ -10,7 +10,7 @@ additionalProperties:
   name: Caddy WebDAV
   tags:
     - Tool
-  shortDescZh: 基于 Caddy 的轻量化 WebDAV 文件服务
+  shortDescZh: 集成 WebDAV 与 Cloudflare DNS 插件的 Caddy 文件服务
   shortDescEn: Lightweight WebDAV file service based on Caddy
   type: tool
   crossVersionUpdate: true
@@ -22,7 +22,7 @@ additionalProperties:
   document: https://caddyserver.com/docs/
   description:
     en: Lightweight WebDAV file service based on Caddy
-    zh: 基于 Caddy 的轻量化 WebDAV 文件服务
+    zh: 基于自建 Caddy 镜像，集成 WebDAV 与 Cloudflare DNS 插件，支持用户名密码鉴权及 DNS-01 自动 HTTPS 证书
     zh-Hant: 基於 Caddy 的輕量化 WebDAV 檔案服務
   architectures:
     - amd64
