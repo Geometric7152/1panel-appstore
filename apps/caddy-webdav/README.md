@@ -2,7 +2,7 @@
 
 **Caddy WebDAV** 使用自建 Caddy 镜像集成 [caddy-webdav](https://github.com/mholt/caddy-webdav) 插件，提供轻量化的 WebDAV 文件存储与浏览服务。
 
-镜像地址：`ghcr.io/liangyuan33/caddy:latest`
+镜像地址：`ghcr.io/liangyuan33/caddy-webdav:latest`
 
 ## 主要功能
 
@@ -24,7 +24,7 @@
 - **Cloudflare API 令牌**：需要具有该域名 Zone:DNS:Edit 权限。
 
 ```bash
-docker run --rm ghcr.io/liangyuan33/caddy:latest caddy hash-password --plaintext '您的密码'
+docker run --rm ghcr.io/liangyuan33/caddy-webdav:latest caddy hash-password --plaintext '您的密码'
 ```
 
 安装完成后，通过以下地址访问：
