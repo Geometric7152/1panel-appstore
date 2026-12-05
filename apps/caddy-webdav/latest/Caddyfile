@@ -1,0 +1,20 @@
+{
+	order webdav before file_server
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+
+	route {
+		rewrite /dav /dav/
+		basic_auth /dav/* {
+			{$WEBDAV_USERNAME} {$WEBDAV_PASSWORD_HASH}
+		}
+		webdav /dav/* {
+			root /srv
+			prefix /dav
+		}
+		file_server browse
+	}
+}

@@ -1,0 +1,22 @@
+services:
+  caddy-webdav:
+    image: ghcr.io/liangyuan33/caddy-webdav:latest
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    environment:
+      WEBDAV_USERNAME: ${WEBDAV_USERNAME}
+      WEBDAV_PASSWORD_HASH: ${WEBDAV_PASSWORD_HASH}
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:80
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/srv:/srv
+      - ./data/data:/data
+      - ./data/config:/config
+    networks:
+      - 1panel-network
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
