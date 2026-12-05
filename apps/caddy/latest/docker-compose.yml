@@ -14,9 +14,9 @@ services:
       - ./data/data:/data
       - ./data/config:/config
     networks:
-      - 1panel-network
+      - ipv6
     labels:
       createdBy: "Apps"
 networks:
-  1panel-network:
+  ipv6:
     external: true
