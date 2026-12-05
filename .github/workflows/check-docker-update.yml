@@ -37,4 +37,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(apps): update Docker image versions"
+          git pull --rebase --autostash
           git push
