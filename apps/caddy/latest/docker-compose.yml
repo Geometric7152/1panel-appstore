@@ -1,12 +1,10 @@
 services:
-  caddy-webdav:
-    image: ghcr.io/liangyuan33/caddy-webdav:latest
+  caddy:
+    image: ghcr.io/liangyuan33/caddy:latest
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
-      WEBDAV_USERNAME: ${WEBDAV_USERNAME}
-      WEBDAV_PASSWORD_HASH: ${WEBDAV_PASSWORD_HASH}
-      WEBDAV_DOMAIN: ${WEBDAV_DOMAIN}
+      CADDY_DOMAIN: ${CADDY_DOMAIN}
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
       PANEL_APP_PORT_HTTPS: ${PANEL_APP_PORT_HTTPS}
     ports:

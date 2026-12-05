@@ -1,0 +1,13 @@
+{
+	acme_dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+}
+
+http://{$CADDY_DOMAIN} {
+	redir https://{$CADDY_DOMAIN}:{$PANEL_APP_PORT_HTTPS}{uri} permanent
+}
+
+{$CADDY_DOMAIN}:{$PANEL_APP_PORT_HTTPS} {
+	root * /srv
+	encode zstd gzip
+	file_server browse
+}

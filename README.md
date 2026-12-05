@@ -13,7 +13,7 @@
 | [cloudflared](apps/cloudflared) | Cloudflare Tunnel 客户端，通过令牌连接 Cloudflare Tunnel。 | 无（出站隧道） |
 | [Syncthing](apps/syncthing) | 开源点对点文件同步工具，可在授权设备间同步指定文件夹，支持局域网自动发现、加密传输、跨网络中继及可选文件版本管理，无需中心云盘。 | 8384 |
 | [Vaultwarden (PostgreSQL)](apps/vaultwarden-pg) | 兼容 Bitwarden 客户端的轻量自托管密码服务，需连接外部 PostgreSQL。 | 8080 |
-| [Caddy](apps/caddy-webdav) | 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持用户名密码鉴权及 DNS-01 自动 HTTPS 证书。 | 8080 |
+| [Caddy](apps/caddy) | 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书。 | 8080 |
 
 ## 目录结构
 

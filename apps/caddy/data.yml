@@ -1,0 +1,29 @@
+name: Caddy
+tags:
+  - 实用工具
+title: Caddy
+description: 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书
+additionalProperties:
+  key: caddy
+  versions:
+    - latest
+  name: Caddy
+  tags:
+    - Tool
+  shortDescZh: 集成 Cloudflare DNS 插件的 Caddy HTTPS 服务
+  shortDescEn: Caddy HTTPS service with Cloudflare DNS
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: true
+  website: https://caddyserver.com/
+  github: https://github.com/liangyuan33/docker-images
+  document: https://caddyserver.com/docs/
+  description:
+    en: Caddy HTTPS service with Cloudflare DNS
+    zh: 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书
+    zh-Hant: 基於自建 Caddy 映像，整合 Cloudflare DNS 插件，支援 DNS-01 自動 HTTPS 憑證
+  architectures:
+    - amd64
+    - arm64
