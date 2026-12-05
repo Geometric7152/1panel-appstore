@@ -7,6 +7,7 @@ additionalProperties:
   key: caddy
   versions:
     - latest
+    - 20261205
   name: Caddy
   tags:
     - Tool

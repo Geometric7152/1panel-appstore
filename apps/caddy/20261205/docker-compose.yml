@@ -1,0 +1,22 @@
+services:
+  caddy:
+    image: ghcr.io/liangyuan33/caddy@sha256:ac0a572014ed7539f0381fc6bfb12f62b5bac7cec8e712a30692acea3d5df2e4
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:80
+      - ${PANEL_APP_PORT_HTTPS}:443
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/srv:/srv
+      - ./data/data:/data
+      - ./data/config:/config
+    networks:
+      - ipv6
+    labels:
+      createdBy: "Apps"
+networks:
+  ipv6:
+    external: true
