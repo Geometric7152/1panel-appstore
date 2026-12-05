@@ -153,10 +153,15 @@ ensure_latest() {
   local latest_dir="${app_dir}/${latest_dir_name}"
   local obsolete_dir="${app_dir}/${obsolete_dir_name}"
 
-  rm -rf "${obsolete_dir}"
-  rm -rf "${latest_dir}"
-  mkdir -p "${latest_dir}"
-  cp -r "${src_dir}/." "${latest_dir}/"
+  if [ "$(realpath -m "${src_dir}")" = "$(realpath -m "${latest_dir}")" ]; then
+    # Source is already the floating directory; update it in place.
+    rm -rf "${obsolete_dir}"
+  else
+    rm -rf "${obsolete_dir}"
+    rm -rf "${latest_dir}"
+    mkdir -p "${latest_dir}"
+    cp -r "${src_dir}/." "${latest_dir}/"
+  fi
 
   if [ -n "${latest_tag}" ] && [ -f "${latest_dir}/docker-compose.yml" ]; then
     replace_image_ref "${latest_dir}/docker-compose.yml" "${image}" "${latest_tag}"
