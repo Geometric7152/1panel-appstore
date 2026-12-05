@@ -1,6 +1,6 @@
 services:
   caddy-webdav:
-    image: ghcr.io/liangyuan33/caddy-webdav:latest
+    image: ghcr.io/liangyuan33/caddy:latest
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
