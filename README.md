@@ -8,12 +8,12 @@
 
 | 应用 | 说明 | 默认端口 |
 | --- | --- | --- |
-| [EdgeEver-local](apps/edgeever-local) | 自托管笔记与知识管理工作区，支持多端同步、网页剪藏及 AI/MCP 协作。 | 8787 |
-| [Blinko-local](apps/blinko-local) | 开源自托管的个人轻量笔记工具，数据库地址可手动配置。 | 1111 |
+| [EdgeEver-custom](apps/edgeever-custom) | 自托管笔记与知识管理工作区，支持多端同步、网页剪藏及 AI/MCP 协作。 | 8787 |
+| [Blinko-custom](apps/blinko-custom) | 开源自托管的个人轻量笔记工具，数据库地址可手动配置。 | 1111 |
 | [cloudflared-custom](apps/cloudflared-custom) | Cloudflare Tunnel 客户端，通过令牌连接 Cloudflare Tunnel。 | 无（出站隧道） |
-| [Syncthing-local](apps/syncthing-local) | 开源点对点文件同步工具，可在授权设备间同步指定文件夹，支持局域网自动发现、加密传输、跨网络中继及可选文件版本管理，无需中心云盘。 | 8384 |
-| [Vaultwarden-pg-local](apps/vaultwarden-pg-local) | 兼容 Bitwarden 客户端的轻量自托管密码服务，需连接外部 PostgreSQL。 | 8080 |
-| [Caddy-local](apps/caddy-local) | 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书。 | 443 |
+| [Syncthing-custom](apps/syncthing-custom) | 开源点对点文件同步工具，可在授权设备间同步指定文件夹，支持局域网自动发现、加密传输、跨网络中继及可选文件版本管理，无需中心云盘。 | 8384 |
+| [Vaultwarden-pg-custom](apps/vaultwarden-pg-custom) | 兼容 Bitwarden 客户端的轻量自托管密码服务，需连接外部 PostgreSQL。 | 8080 |
+| [Caddy-custom](apps/caddy-custom) | 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书。 | 443 |
 
 ## 目录结构
 

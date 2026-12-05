@@ -1,13 +1,13 @@
-name: Caddy-local
+name: Caddy-custom
 tags:
   - 实用工具
 title: Caddy
 description: 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书
 additionalProperties:
-  key: caddy-local
+  key: caddy-custom
   versions:
     - latest
-  name: Caddy-local
+  name: Caddy-custom
   tags:
     - Tool
   shortDescZh: 集成 Cloudflare DNS 插件的 Caddy HTTPS 服务

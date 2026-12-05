@@ -1,14 +1,14 @@
-name: Blinko-local
+name: Blinko-custom
 tags:
   - 实用工具
 title: Blinko 闪念胶囊
 description: 开源自托管的个人轻量笔记/闪念胶囊工具
 additionalProperties:
-  key: blinko-local
+  key: blinko-custom
   versions:
     - latest
     - 1.8.9
-  name: Blinko-local
+  name: Blinko-custom
   tags:
     - Tool
   shortDescZh: 开源自托管的个人轻量笔记工具

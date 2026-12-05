@@ -1,15 +1,15 @@
-name: Syncthing-local
+name: Syncthing-custom
 tags:
   - Tool
 title: 安全、持续地在设备间同步指定文件夹
 description: Syncthing 在已授权设备之间同步指定文件夹，支持局域网自动发现、加密连接与中继传输，并可按需启用文件版本管理。文件保存在参与同步的设备上，无需中心云盘。
 additionalProperties:
-  key: syncthing-local
+  key: syncthing-custom
   versions:
     - latest
     - 1.0.0
     - 2.1.7
-  name: Syncthing-local
+  name: Syncthing-custom
   tags:
     - Tool
   shortDescZh: 在设备间加密同步指定文件夹，支持局域网发现、跨网络中继和可选版本管理，无需中心云盘。

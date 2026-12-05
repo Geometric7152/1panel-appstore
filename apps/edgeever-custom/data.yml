@@ -1,12 +1,12 @@
-name: EdgeEver-local
+name: EdgeEver-custom
 additionalProperties:
-  key: edgeever-local
+  key: edgeever-custom
   versions:
     - latest
     - 2.39.0
     - 2.40.0
     - 2.43.0
-  name: EdgeEver-local
+  name: EdgeEver-custom
   tags:
     - Tool
   shortDescZh: 自托管笔记与知识管理工作区，支持多端同步、网页剪藏和 AI/MCP 协作。
