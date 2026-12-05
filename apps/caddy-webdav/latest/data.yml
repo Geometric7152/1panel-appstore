@@ -26,7 +26,7 @@ additionalProperties:
       envKey: CLOUDFLARE_API_TOKEN
       labelEn: Cloudflare API Token
       labelZh: Cloudflare API 令牌
-      required: true
+      required: false
       type: password
     - default: ""
       edit: true
