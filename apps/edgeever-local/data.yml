@@ -1,5 +1,6 @@
+name: EdgeEver-local
 additionalProperties:
-  key: edgeever
+  key: edgeever-local
   versions:
     - latest
     - 2.39.0

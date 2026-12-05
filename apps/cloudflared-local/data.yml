@@ -4,7 +4,7 @@ tags:
 title: Cloudflare Tunnel 客户端
 description: Cloudflare Tunnel 客户端
 additionalProperties:
-  key: cloudflared
+  key: cloudflared-local
   versions:
     - latest
     - 2026.12.0

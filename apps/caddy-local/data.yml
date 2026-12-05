@@ -4,7 +4,7 @@ tags:
 title: Caddy
 description: 基于自建 Caddy 镜像，集成 Cloudflare DNS 插件，支持 DNS-01 自动 HTTPS 证书
 additionalProperties:
-  key: caddy
+  key: caddy-local
   versions:
     - latest
   name: Caddy-local

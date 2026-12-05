@@ -4,7 +4,7 @@ tags:
 title: Blinko 闪念胶囊
 description: 开源自托管的个人轻量笔记/闪念胶囊工具
 additionalProperties:
-  key: blinko
+  key: blinko-local
   versions:
     - latest
     - 1.8.9

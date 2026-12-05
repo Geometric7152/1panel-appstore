@@ -4,7 +4,7 @@ tags:
 title: 兼容 Bitwarden 客户端的轻量自托管密码服务（PostgreSQL）
 description: 使用外部 PostgreSQL 的 Vaultwarden 自托管服务端；该项目并非 Bitwarden 官方服务器。
 additionalProperties:
-  key: vaultwarden-pg
+  key: vaultwarden-pg-local
   versions:
     - latest-alpine
     - 1.37.5-alpine
