@@ -1,13 +1,13 @@
-name: Caddy WebDAV
+name: Caddy
 tags:
   - 实用工具
-title: Caddy WebDAV
+title: Caddy
 description: 基于自建 Caddy 镜像，集成 WebDAV 与 Cloudflare DNS 插件，支持用户名密码鉴权及 DNS-01 自动 HTTPS 证书
 additionalProperties:
   key: caddy-webdav
   versions:
     - latest
-  name: Caddy WebDAV
+  name: Caddy
   tags:
     - Tool
   shortDescZh: 集成 WebDAV 与 Cloudflare DNS 插件的 Caddy 文件服务
