@@ -48,19 +48,6 @@ cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
 
 执行后,到 **应用商店** 点击 **同步本地应用**,即可搜索并安装。
 
-### 从官方或第三方商店导入单个应用
-
-在 GitHub 仓库页面按以下步骤操作:
-
-1. 打开 **Actions** 标签页,在左侧选择 **手动导入单个应用**。
-2. 点击 **Run workflow**,选择要运行的目标分支并填写参数:
-   - **app_key**: 源商店 `apps/` 下的原始应用目录名,每次填写一个,不要手动添加 `-custom`。例如源目录是 `apps/bitwarden`,这里填写 `bitwarden`。
-   - **repository**: 商店仓库的公开 HTTPS 地址,默认是 `https://github.com/1Panel-dev/appstore.git`;也可以填写第三方商店地址。
-   - **ref**: 可选的分支或标签;留空时使用该仓库的默认分支。
-3. 点击绿色的 **Run workflow** 按钮开始导入。
-
-流程只拉取所选的一个应用,不会定时运行。导入到本仓库时会自动在应用目录名和应用 key 后添加 `-custom`;官方商店的 `bitwarden` 会映射为 `apps/vaultwarden-custom`,其他应用按原始目录名添加后缀。导入结果会提交到当前仓库。之后现有的自动更新流程会继续检查该应用的 Docker 镜像版本。此流程不会持续同步上游商店对应用配置的后续修改。服务器端再按上面的计划任务拉取本仓库,并在 1Panel 中同步本地应用。
-
 ## 新增应用
 
 1. 在 `apps/` 下新建以应用 key 命名的文件夹。
