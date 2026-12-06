@@ -4,6 +4,7 @@ services:
     restart: always
     environment:
       SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED}"
+      DOMAIN: "${DOMAIN}"
     networks:
       - 1panel-network
     ports:
@@ -11,8 +12,9 @@ services:
     volumes:
       - ./data:/data
     image: vaultwarden/server:1.37.5-alpine
-    labels:  
+    labels:
       createdBy: "Apps"
-networks:  
-  1panel-network:  
+
+networks:
+  1panel-network:
     external: true
