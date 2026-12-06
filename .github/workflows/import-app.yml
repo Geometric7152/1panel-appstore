@@ -214,11 +214,7 @@ jobs:
           if [[ "${TARGET_KEY}" != *-custom ]]; then
             TARGET_KEY="${TARGET_KEY}-custom"
           fi
-          if [[ "${APP_KEY}" == "${TARGET_KEY}" ]]; then
-            git add -A -- "apps/${TARGET_KEY}"
-          else
-            git add -A -- "apps/${APP_KEY}" "apps/${TARGET_KEY}"
-          fi
+          git add -A -- apps/
           if git diff --cached --quiet; then
             echo "所选应用没有变更。"
             exit 0
