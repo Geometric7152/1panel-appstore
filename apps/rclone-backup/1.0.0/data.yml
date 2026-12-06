@@ -1,0 +1,91 @@
+additionalProperties:
+    formFields:
+        - default: /opt/1panel/apps
+          edit: true
+          envKey: BACKUP_SOURCE
+          labelEn: Backup source directory
+          labelZh: 备份源目录
+          required: true
+          type: text
+        - default: mega:1panel-apps-backup
+          edit: true
+          envKey: BACKUP_REMOTE
+          labelEn: Backup remote and path
+          labelZh: 备份目标远程名与路径
+          required: true
+          type: text
+        - default: "0 3 * * *"
+          edit: true
+          envKey: CRON_SCHEDULE
+          labelEn: Cron schedule
+          labelZh: 定时周期（cron 表达式）
+          required: true
+          type: text
+        - default: "**/logs/**,**/tmp/**,**/cache/**,**/icon_cache/**,**/*.sock"
+          edit: true
+          envKey: EXCLUDE_PATTERNS
+          labelEn: Exclude patterns (comma-separated)
+          labelZh: 排除规则（逗号分隔）
+          required: true
+          type: text
+        - default: 2
+          edit: true
+          envKey: TRANSFERS
+          labelEn: Transfers
+          labelZh: 传输并发数
+          required: true
+          type: number
+        - default: off
+          edit: true
+          envKey: BWLIMIT
+          labelEn: Bandwidth limit
+          labelZh: 限速（off 表示不限速）
+          required: true
+          type: text
+        - default: 0
+          edit: true
+          envKey: MAX_AGE_DAYS
+          labelEn: Retention days (rclone --max-age source filter; 0 disables)
+          labelZh: 保留天数（作为 --max-age 源文件过滤值，0 表示关闭）
+          required: false
+          type: number
+        - default: "false"
+          edit: true
+          envKey: SQLITE_BACKUP_ENABLED
+          labelEn: SQLite online backup
+          labelZh: SQLite 在线备份
+          required: true
+          type: select
+          values:
+              - label: "禁用 / Disabled"
+                value: "false"
+              - label: "启用 / Enabled"
+                value: "true"
+        - default: 512m
+          edit: true
+          envKey: MEMORY_LIMIT
+          labelEn: Memory limit
+          labelZh: 内存限制
+          required: true
+          type: text
+        - default: "1.0"
+          edit: true
+          envKey: CPUS
+          labelEn: CPU limit
+          labelZh: CPU 限制
+          required: true
+          type: text
+        - default: Asia/Shanghai
+          edit: true
+          envKey: TZ
+          labelEn: Time zone
+          labelZh: 时区
+          required: true
+          type: text
+        - default: 1panel-network
+          edit: true
+          envKey: APP_NETWORK
+          labelEn: External Docker network
+          labelZh: 外部 Docker 网络名
+          required: true
+          type: text

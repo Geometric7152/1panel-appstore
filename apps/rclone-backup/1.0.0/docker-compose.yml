@@ -1,0 +1,37 @@
+services:
+    rclone-backup:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: rclone-backup:1.0.0
+        container_name: ${CONTAINER_NAME}
+        entrypoint:
+            - /bin/sh
+            - /scripts/backup.sh
+        restart: always
+        environment:
+            BACKUP_REMOTE: ${BACKUP_REMOTE}
+            BWLIMIT: ${BWLIMIT}
+            CRON_SCHEDULE: ${CRON_SCHEDULE}
+            EXCLUDE_PATTERNS: ${EXCLUDE_PATTERNS}
+            MAX_AGE_DAYS: ${MAX_AGE_DAYS}
+            RCLONE_CONFIG: /config/rclone/rclone.conf
+            SQLITE_BACKUP_ENABLED: ${SQLITE_BACKUP_ENABLED}
+            TRANSFERS: ${TRANSFERS}
+            TZ: ${TZ}
+        mem_limit: ${MEMORY_LIMIT}
+        cpus: ${CPUS}
+        networks:
+            - app-network
+        volumes:
+            - ${BACKUP_SOURCE}:/source:ro
+            - ./data/config:/config/rclone
+            - ./data/logs:/logs
+            - ./scripts:/scripts:ro
+        labels:
+            createdBy: "Apps"
+
+networks:
+    app-network:
+        name: ${APP_NETWORK}
+        external: true
