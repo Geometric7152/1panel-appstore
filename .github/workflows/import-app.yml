@@ -1,0 +1,93 @@
+name: Import App from 1Panel Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_key:
+        description: "Application key under apps/ (for example: bitwarden)"
+        required: true
+        type: string
+      repository:
+        description: "Public HTTPS URL of the app store repository"
+        required: true
+        default: "https://github.com/1Panel-dev/appstore.git"
+        type: string
+      ref:
+        description: "Optional branch or tag (empty uses the repository default branch)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-app
+  cancel-in-progress: false
+
+jobs:
+  import-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Import selected app
+        env:
+          APP_KEY: ${{ inputs.app_key }}
+          SOURCE_REPOSITORY: ${{ inputs.repository }}
+          SOURCE_REF: ${{ inputs.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! "${APP_KEY}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+            echo "APP_KEY must be a valid app directory name." >&2
+            exit 1
+          fi
+          if [[ "${SOURCE_REPOSITORY}" != https://* ]]; then
+            echo "SOURCE_REPOSITORY must be a public HTTPS repository URL." >&2
+            exit 1
+          fi
+          if [[ -n "${SOURCE_REF}" ]] && ! git check-ref-format --branch "${SOURCE_REF}" >/dev/null; then
+            echo "SOURCE_REF must be a valid branch or tag name." >&2
+            exit 1
+          fi
+
+          source_dir=$(mktemp -d)
+          trap 'rm -rf "${source_dir}"' EXIT
+
+          clone_args=(--depth 1 --filter=blob:none --sparse)
+          if [[ -n "${SOURCE_REF}" ]]; then
+            clone_args+=(--branch "${SOURCE_REF}")
+          fi
+          git clone "${clone_args[@]}" -- "${SOURCE_REPOSITORY}" "${source_dir}/store"
+          git -C "${source_dir}/store" sparse-checkout set "apps/${APP_KEY}"
+
+          source_app="${source_dir}/store/apps/${APP_KEY}"
+          if [[ ! -d "${source_app}" || ! -f "${source_app}/data.yml" ]]; then
+            echo "App '${APP_KEY}' with a root data.yml was not found in ${SOURCE_REPOSITORY}." >&2
+            exit 1
+          fi
+
+          mkdir -p apps
+          rm -rf -- "apps/${APP_KEY}"
+          cp -a -- "${source_app}" "apps/${APP_KEY}"
+          echo "Imported '${APP_KEY}' from ${SOURCE_REPOSITORY}${SOURCE_REF:+ at ${SOURCE_REF}}."
+
+      - name: Commit and push imported app
+        env:
+          APP_KEY: ${{ inputs.app_key }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- "apps/${APP_KEY}"
+          if git diff --cached --quiet; then
+            echo "The selected app is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(apps): import ${APP_KEY}"
+          git pull --rebase --autostash
+          git push
