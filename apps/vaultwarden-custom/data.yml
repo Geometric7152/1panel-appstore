@@ -6,6 +6,7 @@ description: 开源的密码管理服务
 additionalProperties:
   key: vaultwarden-custom
   versions:
+    - latest-alpine
     - 1.37.5-alpine
   name: Vaultwarden-custom
   tags:
