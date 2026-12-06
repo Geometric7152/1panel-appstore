@@ -36,29 +36,29 @@ additionalProperties:
     - default: us-east-1
       edit: true
       envKey: AWS_REGION
-      labelEn: AWS region
-      labelZh: AWS 区域
+      labelEn: Region
+      labelZh: 区域
       required: true
       type: text
     - default: ""
       edit: true
       envKey: AWS_ACCESS_KEY_ID
-      labelEn: AWS access key ID
-      labelZh: AWS 访问密钥 ID
+      labelEn: Access key ID
+      labelZh: 访问密钥 ID
       required: true
       type: text
     - default: ""
       edit: true
       envKey: AWS_SECRET_ACCESS_KEY
-      labelEn: AWS secret access key
-      labelZh: AWS 秘密访问密钥
+      labelEn: Secret access key
+      labelZh: 秘密访问密钥
       required: true
       type: password
     - default: ""
       edit: true
       envKey: AWS_SESSION_TOKEN
-      labelEn: AWS session token (optional)
-      labelZh: AWS 会话令牌（可选）
+      labelEn: Session token (optional)
+      labelZh: 会话令牌（可选）
       required: false
       type: password
     - default: "false"
