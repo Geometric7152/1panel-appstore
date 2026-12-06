@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       app_key:
-        description: "要导入的应用目录名（填写源商店 apps/ 下的目录名）"
+        description: "源商店 apps/ 下的原始目录名；导入到本仓库后自动添加 -custom"
         required: true
         type: string
       repository:
@@ -41,16 +41,20 @@ jobs:
           set -euo pipefail
 
           if [[ ! "${APP_KEY}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
-            echo "APP_KEY must be a valid app directory name." >&2
+            echo "应用目录名格式无效。" >&2
             exit 1
           fi
           if [[ "${SOURCE_REPOSITORY}" != https://* ]]; then
-            echo "SOURCE_REPOSITORY must be a public HTTPS repository URL." >&2
+            echo "商店仓库必须是公开 HTTPS 地址。" >&2
             exit 1
           fi
           if [[ -n "${SOURCE_REF}" ]] && ! git check-ref-format --branch "${SOURCE_REF}" >/dev/null; then
-            echo "SOURCE_REF must be a valid branch or tag name." >&2
+            echo "分支或标签名称无效。" >&2
             exit 1
+          fi
+          TARGET_KEY="${APP_KEY}"
+          if [[ "${TARGET_KEY}" != *-custom ]]; then
+            TARGET_KEY="${TARGET_KEY}-custom"
           fi
 
           source_dir=$(mktemp -d)
@@ -65,14 +69,140 @@ jobs:
 
           source_app="${source_dir}/store/apps/${APP_KEY}"
           if [[ ! -d "${source_app}" || ! -f "${source_app}/data.yml" ]]; then
-            echo "App '${APP_KEY}' with a root data.yml was not found in ${SOURCE_REPOSITORY}." >&2
+            echo "在 ${SOURCE_REPOSITORY} 中找不到应用 '${APP_KEY}' 或其根目录 data.yml。" >&2
             exit 1
           fi
 
           mkdir -p apps
-          rm -rf -- "apps/${APP_KEY}"
-          cp -a -- "${source_app}" "apps/${APP_KEY}"
-          echo "Imported '${APP_KEY}' from ${SOURCE_REPOSITORY}${SOURCE_REF:+ at ${SOURCE_REF}}."
+          target_app="apps/${TARGET_KEY}"
+          rm -rf -- "${target_app}"
+          cp -a -- "${source_app}" "${target_app}"
+
+          mapfile -t app_versions < <(
+            find "${target_app}" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V
+          )
+          if [[ "${#app_versions[@]}" -eq 0 ]]; then
+            echo "应用 '${APP_KEY}' 没有版本目录。" >&2
+            exit 1
+          fi
+
+          python3 - "${target_app}/data.yml" "${APP_KEY}" "${TARGET_KEY}" "${app_versions[@]}" <<'PY'
+          import re
+          import sys
+
+          path, source_key, target_key, *versions = sys.argv[1:]
+          with open(path, encoding="utf-8") as source:
+              lines = source.read().splitlines()
+
+          additional_index = next(
+              (index for index, line in enumerate(lines) if line == "additionalProperties:"),
+              None,
+          )
+          if additional_index is None:
+              raise SystemExit("根目录 data.yml 缺少 additionalProperties。")
+
+          key_index = None
+          key_indent = None
+          for index in range(additional_index + 1, len(lines)):
+              line = lines[index]
+              if line and not line[0].isspace():
+                  break
+              match = re.match(r"^(\s+)key:\s*(.*?)\s*$", line)
+              if match:
+                  key_index = index
+                  key_indent = len(match.group(1))
+                  current_key = match.group(2).strip("\"'")
+                  if current_key != source_key:
+                      raise SystemExit(
+                          f"根目录 data.yml 的 key ({current_key}) 与应用目录名 ({source_key}) 不一致。"
+                      )
+                  break
+          if key_index is None or key_indent is None or key_indent < 2:
+              raise SystemExit("根目录 data.yml 缺少有效的 additionalProperties.key。")
+
+          shift = key_indent - 2
+          if shift:
+              for index in range(additional_index + 1, len(lines)):
+                  line = lines[index]
+                  if line and not line[0].isspace():
+                      break
+                  if line.strip():
+                      if len(line) - len(line.lstrip(" ")) < shift:
+                          raise SystemExit("无法规范化根目录 data.yml 的缩进。")
+                      lines[index] = line[shift:]
+
+          def add_suffix(value):
+              quote = value[0] if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'" else ""
+              name = value[1:-1] if quote else value
+              if not name.endswith("-custom"):
+                  name += "-custom"
+              return f"{quote}{name}{quote}"
+
+          top_name_found = False
+          for index in range(additional_index):
+              match = re.match(r"^(name:\s*)(.*?)\s*$", lines[index])
+              if match:
+                  lines[index] = match.group(1) + add_suffix(match.group(2))
+                  top_name_found = True
+                  break
+          if not top_name_found:
+              raise SystemExit("根目录 data.yml 缺少应用 name。")
+
+          output = []
+          in_additional = False
+          key_found = False
+          nested_name_found = False
+          index = 0
+          while index < len(lines):
+              line = lines[index]
+              if line == "additionalProperties:":
+                  in_additional = True
+                  output.append(line)
+                  index += 1
+                  continue
+              if in_additional and line and not line[0].isspace():
+                  in_additional = False
+
+              if in_additional and re.match(r"^  versions:\s*$", line):
+                  index += 1
+                  while index < len(lines):
+                      following = lines[index]
+                      indent = len(following) - len(following.lstrip(" "))
+                      if following.strip() and indent <= 2:
+                          break
+                      index += 1
+                  continue
+
+              key_match = re.match(r"^  key:\s*(.*?)\s*$", line) if in_additional else None
+              if key_match:
+                  output.append(f"  key: {target_key}")
+                  output.append("  versions:")
+                  output.extend(f"    - {version}" for version in versions)
+                  key_found = True
+                  index += 1
+                  continue
+
+              name_match = re.match(r"^(  name:\s*)(.*?)\s*$", line) if in_additional else None
+              if name_match:
+                  output.append(name_match.group(1) + add_suffix(name_match.group(2)))
+                  nested_name_found = True
+              else:
+                  output.append(line)
+              index += 1
+
+          if not key_found:
+              raise SystemExit("根目录 data.yml 缺少 additionalProperties.key。")
+          if not nested_name_found:
+              raise SystemExit("根目录 data.yml 缺少 additionalProperties.name。")
+
+          with open(path, "w", encoding="utf-8", newline="") as destination:
+              destination.write("\n".join(output) + "\n")
+          PY
+
+          if [[ "${APP_KEY}" != "${TARGET_KEY}" && -d "apps/${APP_KEY}" ]]; then
+            rm -rf -- "apps/${APP_KEY}"
+          fi
+          echo "已导入 '${APP_KEY}'，本仓库应用 key 为 '${TARGET_KEY}'。"
 
       - name: 提交并推送导入的应用
         env:
@@ -80,14 +210,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- "apps/${APP_KEY}"
+          TARGET_KEY="${APP_KEY}"
+          if [[ "${TARGET_KEY}" != *-custom ]]; then
+            TARGET_KEY="${TARGET_KEY}-custom"
+          fi
+          if [[ "${APP_KEY}" == "${TARGET_KEY}" ]]; then
+            git add -A -- "apps/${TARGET_KEY}"
+          else
+            git add -A -- "apps/${APP_KEY}" "apps/${TARGET_KEY}"
+          fi
           if git diff --cached --quiet; then
-            echo "The selected app is already up to date."
+            echo "所选应用没有变更。"
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(apps): import ${APP_KEY}"
+          git commit -m "chore(apps): import ${TARGET_KEY}"
           git pull --rebase --autostash
           git push
