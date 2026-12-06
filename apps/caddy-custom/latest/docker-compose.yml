@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: ghcr.io/liangyuan33/caddy:latest
+    image: liangyuan3/caddy:latest
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
     environment:
