@@ -1,0 +1,75 @@
+additionalProperties:
+  formFields:
+    - default: 8080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: HTTP port
+      labelZh: HTTP 端口
+      required: true
+      rule: paramPort
+      type: number
+    - default: https://vault.example.com
+      edit: true
+      envKey: DOMAIN
+      labelEn: Public access URL (include https:// when using HTTPS)
+      labelZh: 公开访问域名（使用 HTTPS 时请包含 https://）
+      required: true
+      rule: paramExtUrl
+      type: text
+    # Use a PostgreSQL URI; URL-encode special characters in the username and password.
+    # TLS options and CA certificate paths are documented in README.md.
+    - default: ""
+      edit: true
+      envKey: DATABASE_URL
+      labelEn: PostgreSQL URI (URL-encode credentials; see README for TLS/CA)
+      labelZh: PostgreSQL URI（凭证特殊字符需 URL 编码；TLS/CA 见 README）
+      required: true
+      type: password
+    # Use s3://bucket/prefix; endpoint, region, and storage class can be URI query parameters.
+    - default: ""
+      edit: true
+      envKey: ATTACHMENTS_FOLDER
+      labelEn: S3 attachment URI (see README for endpoint and encoding)
+      labelZh: S3 附件 URI（endpoint 和编码方式见 README）
+      required: true
+      type: text
+    - default: us-east-1
+      edit: true
+      envKey: AWS_REGION
+      labelEn: AWS region
+      labelZh: AWS 区域
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: AWS_ACCESS_KEY_ID
+      labelEn: AWS access key ID
+      labelZh: AWS 访问密钥 ID
+      required: true
+      type: text
+    - default: ""
+      edit: true
+      envKey: AWS_SECRET_ACCESS_KEY
+      labelEn: AWS secret access key
+      labelZh: AWS 秘密访问密钥
+      required: true
+      type: password
+    - default: ""
+      edit: true
+      envKey: AWS_SESSION_TOKEN
+      labelEn: AWS session token (optional)
+      labelZh: AWS 会话令牌（可选）
+      required: false
+      type: password
+    - default: "false"
+      edit: true
+      envKey: SIGNUPS_ALLOWED
+      labelEn: Allow new signups
+      labelZh: 允许新用户注册
+      required: true
+      type: select
+      values:
+        - label: 禁止
+          value: "false"
+        - label: 允许
+          value: "true"
