@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       app_key:
-        description: "bitwarden"
+        description: "要导入的应用目录名（填写源商店 apps/ 下的目录名）"
         required: true
         type: string
       repository:
