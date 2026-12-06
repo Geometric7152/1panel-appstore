@@ -6,7 +6,8 @@ description: 网络范围内的广告和跟踪器阻止 DNS 服务器
 additionalProperties:
     key: adguardhome-custom
     versions:
-        - 1.0.1
+      - latest
+      - 1.0.1
     name: AdGuardHome-custom
     tags:
         - Security

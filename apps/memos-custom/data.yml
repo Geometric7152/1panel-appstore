@@ -6,7 +6,8 @@ description: 轻量级、自托管的备忘录中心
 additionalProperties:
     key: memos-custom
     versions:
-        - 26.11.3
+      - latest
+      - 26.11.3
     name: Memos-custom
     tags:
         - Tool
