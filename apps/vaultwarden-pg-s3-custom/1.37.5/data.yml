@@ -16,15 +16,38 @@ additionalProperties:
       required: true
       rule: paramExtUrl
       type: text
-    # Use a PostgreSQL URI; URL-encode special characters in the username and password.
-    # TLS options and CA certificate paths are documented in README.md.
+    # Enter the PostgreSQL URI without a query string; TLS settings below are appended.
+    # URL-encode special characters in the username and password.
     - default: ""
       edit: true
       envKey: DATABASE_URL
-      labelEn: PostgreSQL URI (URL-encode credentials; see README for TLS/CA)
-      labelZh: PostgreSQL URI（凭证特殊字符需 URL 编码；TLS/CA 见 README）
+      labelEn: PostgreSQL URI (URL-encode credentials; TLS is selected below)
+      labelZh: PostgreSQL URI（凭证特殊字符需 URL 编码；下方选择 TLS）
       required: true
       type: password
+    - default: require
+      edit: true
+      envKey: DATABASE_SSLMODE
+      labelEn: PostgreSQL connection encryption
+      labelZh: PostgreSQL 连接加密
+      required: true
+      type: select
+      values:
+        - label: 加密（require）
+          value: require
+        - label: 加密并验证 CA（verify-ca）
+          value: verify-ca
+        - label: 加密并验证 CA 和主机名（verify-full）
+          value: verify-full
+        - label: 不加密（disable）
+          value: disable
+    - default: ""
+      edit: true
+      envKey: DATABASE_SSLROOTCERT
+      labelEn: PostgreSQL CA certificate path (optional, e.g. /data/postgres-ca.pem)
+      labelZh: PostgreSQL CA 证书路径（可选，例如 /data/postgres-ca.pem）
+      required: false
+      type: text
     # Use s3://bucket/prefix; endpoint, region, and storage class can be URI query parameters.
     - default: ""
       edit: true

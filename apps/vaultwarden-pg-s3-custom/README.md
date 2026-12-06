@@ -5,13 +5,14 @@
 ## 配置
 
 - **公开访问域名**：填写用户访问服务的完整 URL，例如 `https://vault.example.com`。建议通过反向代理启用 HTTPS。
-- **`DATABASE_URL`**：填写 PostgreSQL URI，例如：
+- **`DATABASE_URL`**：填写不带查询参数的 PostgreSQL URI，例如：
 
   ```text
-  postgresql://vaultwarden:URL_ENCODED_PASSWORD@db.example.com:5432/vaultwarden?sslmode=verify-full&sslrootcert=/data/postgres-ca.pem
+  postgresql://vaultwarden:URL_ENCODED_PASSWORD@db.example.com:5432/vaultwarden
   ```
 
-  这是数据库连接 URI，不要把 PostgreSQL 凭证填入其他字段。用户名或密码包含 `@`、`:`、`/`、`?`、`#`、`%` 等 URI 特殊字符时，须按 URI 组件进行百分号编码（例如 `@` 编码为 `%40`）。不要对 URI 中的分隔符 `:`, `/`, `?`, `&`, `=` 编码。通过 `sslmode=require` 可要求加密；`verify-ca` / `verify-full` 可验证 CA/服务器身份。将 CA 证书放入应用的 `data` 目录后，在 URI 中使用容器内路径，例如 `/data/postgres-ca.pem`。确认证书路径及驱动支持的 TLS 参数符合你的 PostgreSQL 环境。
+  这是数据库连接 URI，不要把 PostgreSQL 凭证填入其他字段。用户名或密码包含 `@`、`:`、`/`、`?`、`#`、`%` 等 URI 特殊字符时，须按 URI 组件进行百分号编码（例如 `@` 编码为 `%40`）。URI 中不要附加查询参数；安装表单会根据加密选项追加 TLS 参数。
+- **PostgreSQL 连接加密**：安装时选择不加密（`disable`）、要求加密（`require`）、加密并验证 CA（`verify-ca`），或同时验证 CA 和服务器主机名（`verify-full`）。默认是 `require`，即要求 TLS 加密，但不验证服务器身份。选择 `verify-ca` 或 `verify-full` 时，将 CA 证书放入应用的 `data` 目录，并填写容器内路径，例如 `/data/postgres-ca.pem`。`verify-full` 还要求连接主机名与证书匹配。
 - **`ATTACHMENTS_FOLDER`**：填入 S3 URI，例如 `s3://my-bucket/vaultwarden/attachments?default_storage_class=STANDARD`。S3 兼容服务的 endpoint 可作为 URI 查询参数传入，endpoint 值必须 URL 编码。
 - **AWS 凭证**：填写对象存储提供的 `AWS_REGION`、`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY`。需要临时凭证时填写可选的 `AWS_SESSION_TOKEN`。
 - **注册**：`SIGNUPS_ALLOWED` 默认关闭。确认需要开放注册后再显式启用。

@@ -5,13 +5,14 @@ This app uses `liangyuan3/vaultwarden-pg-s3:1.37.5`, an external PostgreSQL data
 ## Configuration
 
 - **Public access URL**: Enter the complete URL users will use, such as `https://vault.example.com`. HTTPS through a reverse proxy is recommended.
-- **`DATABASE_URL`**: Enter a PostgreSQL URI, for example:
+- **`DATABASE_URL`**: Enter a PostgreSQL URI without query parameters, for example:
 
   ```text
-  postgresql://vaultwarden:URL_ENCODED_PASSWORD@db.example.com:5432/vaultwarden?sslmode=verify-full&sslrootcert=/data/postgres-ca.pem
+  postgresql://vaultwarden:URL_ENCODED_PASSWORD@db.example.com:5432/vaultwarden
   ```
 
-  This is the database connection URI; do not put PostgreSQL credentials in other fields. Percent-encode URI-reserved characters in the username or password, such as `@`, `:`, `/`, `?`, `#`, or `%` (`@` becomes `%40`). Do not encode URI delimiters such as `:`, `/`, `?`, `&`, or `=`. Use `sslmode=require` to require encryption; `verify-ca` or `verify-full` can validate the CA/server identity. Place a CA certificate in the app's `data` directory and reference its container path, e.g. `/data/postgres-ca.pem`. Ensure the certificate path and TLS options are supported by the database driver and match your PostgreSQL setup.
+  This is the database connection URI; do not put PostgreSQL credentials in other fields. Percent-encode URI-reserved characters in the username or password, such as `@`, `:`, `/`, `?`, `#`, or `%` (`@` becomes `%40`). Do not add query parameters; the installer appends the TLS options selected below.
+- **PostgreSQL connection encryption**: Choose unencrypted (`disable`), require encryption (`require`), encryption with CA validation (`verify-ca`), or encryption with CA and hostname validation (`verify-full`). The default is `require`, which encrypts the connection but does not validate the server identity. For `verify-ca` or `verify-full`, place the CA certificate in the app's `data` directory and enter its container path, e.g. `/data/postgres-ca.pem`. `verify-full` also requires the connection hostname to match the certificate.
 - **`ATTACHMENTS_FOLDER`**: Enter an S3 URI, such as `s3://my-bucket/vaultwarden/attachments?default_storage_class=STANDARD`. For S3-compatible services, pass the endpoint as a URI query parameter and URL-encode its value.
 - **AWS credentials**: Set `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` for the object-storage provider. Set the optional `AWS_SESSION_TOKEN` when using temporary credentials.
 - **Signups**: `SIGNUPS_ALLOWED` defaults to `false`. Enable signups only when needed.
