@@ -2,6 +2,8 @@ services:
   bitwarden:
     container_name: ${CONTAINER_NAME}
     restart: always
+    environment:
+      SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED}"
     networks:
       - 1panel-network
     ports:

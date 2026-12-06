@@ -20,3 +20,15 @@ additionalProperties:
             zh-Hant: 埠
             zh: 端口
             tr: Bağlantı Noktası
+        - default: "true"
+          edit: true
+          envKey: SIGNUPS_ALLOWED
+          labelEn: Allow Signups
+          labelZh: 允许注册新用户
+          required: true
+          type: select
+          values:
+            - label: 允许
+              value: "true"
+            - label: 禁止
+              value: "false"
