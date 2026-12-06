@@ -4,7 +4,6 @@ services:
     restart: always
     environment:
       SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED}"
-      DOMAIN: "${DOMAIN}"
     networks:
       - 1panel-network
     ports:
