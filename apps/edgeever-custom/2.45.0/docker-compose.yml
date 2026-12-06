@@ -1,0 +1,27 @@
+services:
+  edgeever:
+    image: ghcr.io/tianma-if/edgeever:v2.45.0
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    init: true
+    user: "0:0"
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:8787
+    environment:
+      EDGE_EVER_AUTH_USERNAME: ${EDGE_EVER_AUTH_USERNAME}
+      EDGE_EVER_AUTH_PASSWORD: ${EDGE_EVER_AUTH_PASSWORD}
+      EDGE_EVER_CONTAINER_IMAGE: ghcr.io/tianma-if/edgeever
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
