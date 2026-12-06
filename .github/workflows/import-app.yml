@@ -1,19 +1,19 @@
-name: Import App from 1Panel Store
+name: 手动导入单个应用
 
 on:
   workflow_dispatch:
     inputs:
       app_key:
-        description: "Application key under apps/ (for example: bitwarden)"
+        description: "要导入的应用目录名（填写源商店 apps/ 下的目录名）"
         required: true
         type: string
       repository:
-        description: "Public HTTPS URL of the app store repository"
+        description: "商店仓库的公开 HTTPS 地址；默认使用 1Panel 官方商店"
         required: true
         default: "https://github.com/1Panel-dev/appstore.git"
         type: string
       ref:
-        description: "Optional branch or tag (empty uses the repository default branch)"
+        description: "可选：分支或标签；留空时使用仓库默认分支"
         required: false
         type: string
 
@@ -28,10 +28,10 @@ jobs:
   import-app:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: 检出当前仓库
         uses: actions/checkout@v4
 
-      - name: Import selected app
+      - name: 仅导入所选应用
         env:
           APP_KEY: ${{ inputs.app_key }}
           SOURCE_REPOSITORY: ${{ inputs.repository }}
@@ -74,7 +74,7 @@ jobs:
           cp -a -- "${source_app}" "apps/${APP_KEY}"
           echo "Imported '${APP_KEY}' from ${SOURCE_REPOSITORY}${SOURCE_REF:+ at ${SOURCE_REF}}."
 
-      - name: Commit and push imported app
+      - name: 提交并推送导入的应用
         env:
           APP_KEY: ${{ inputs.app_key }}
         shell: bash

@@ -49,11 +49,14 @@ cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
 
 ### 从官方或第三方商店导入单个应用
 
-在 GitHub 仓库页面打开 **Actions → Import App from 1Panel Store → Run workflow**,填写以下参数后运行:
+在 GitHub 仓库页面按以下步骤操作:
 
-- **app_key**: 要导入的应用目录名,例如 `应用key`。
-- **repository**: 商店仓库的公开 HTTPS 地址,默认是 `https://github.com/1Panel-dev/appstore.git`;也可以填写第三方商店地址。
-- **ref**: 可选的分支或标签;留空时使用该仓库的默认分支。
+1. 打开 **Actions** 标签页,在左侧选择 **手动导入单个应用**。
+2. 点击 **Run workflow**,选择要运行的目标分支并填写参数:
+   - **app_key**: 源商店 `apps/` 下的应用目录名,每次填写一个。
+   - **repository**: 商店仓库的公开 HTTPS 地址,默认是 `https://github.com/1Panel-dev/appstore.git`;也可以填写第三方商店地址。
+   - **ref**: 可选的分支或标签;留空时使用该仓库的默认分支。
+3. 点击绿色的 **Run workflow** 按钮开始导入。
 
 流程只拉取并导入所选的 `apps/<app_key>`,不会定时运行。导入后会提交到当前仓库;之后现有的自动更新流程会继续检查该应用的 Docker 镜像版本。此流程不会持续同步上游商店对应用配置的后续修改。服务器端再按上面的计划任务拉取本仓库,并在 1Panel 中同步本地应用。
 
