@@ -78,40 +78,84 @@ sync_versions() {
   done
   temp_file=$(mktemp)
 
-  if ! awk -v versions="${versions_text}" '
-    BEGIN {
-      count = split(versions, version, "\n")
-      in_versions = 0
-      inserted = 0
-    }
-    /^  versions:[[:space:]]*$/ {
-      in_versions = 1
-      next
-    }
-    in_versions && /^    - / {
-      next
-    }
-    in_versions && /^  [^ ]/ {
-      in_versions = 0
-    }
-    {
-      print
-      if (!inserted && /^  key:/) {
-        print "  versions:"
-        for (i = 1; i <= count; i++) {
-          if (version[i] != "") {
-            print "    - " version[i]
-          }
-        }
-        inserted = 1
-      }
-    }
-    END {
-      if (!inserted) {
-        exit 1
-      }
-    }
-  ' "${app_meta}" > "${temp_file}"; then
+  if ! python3 - "${app_meta}" "${temp_file}" "${versions_text}" <<'PY'
+import re
+import sys
+
+app_meta, temp_file, versions_text = sys.argv[1:]
+with open(app_meta, encoding="utf-8", newline="") as source:
+    lines = source.readlines()
+
+additional_indent = None
+block_end = len(lines)
+for index, line in enumerate(lines):
+    match = re.match(r"^([ ]*)additionalProperties:\s*(?:\r?\n)?$", line)
+    if match:
+        additional_indent = len(match.group(1))
+        for next_index in range(index + 1, len(lines)):
+            next_line = lines[next_index]
+            if not next_line.strip():
+                continue
+            indent = len(next_line) - len(next_line.lstrip(" "))
+            if indent <= additional_indent:
+                block_end = next_index
+                break
+        break
+
+if additional_indent is None:
+    raise SystemExit(1)
+
+key_index = None
+key_indent = None
+for index in range(additional_indent + 1, block_end):
+    line = lines[index]
+    match = re.match(r"^([ ]*)key:\s*", line)
+    if match:
+        key_index = index
+        key_indent = len(match.group(1))
+        break
+
+if key_index is None:
+    raise SystemExit(1)
+
+filtered = []
+removed_versions = False
+for index, line in enumerate(lines):
+    match = re.match(r"^([ ]*)versions:\s*(?:\r?\n)?$", line)
+    if key_index < index < block_end and match and len(match.group(1)) == key_indent:
+        removed_versions = True
+        continue
+
+    if removed_versions:
+        indent = len(line) - len(line.lstrip(" "))
+        if line.strip() and indent > key_indent:
+            continue
+        removed_versions = False
+
+    filtered.append(line)
+
+new_key_index = None
+key_pattern = re.compile(r"^" + re.escape(" " * key_indent) + r"key:\s*")
+for index, line in enumerate(filtered):
+    if key_pattern.match(line):
+        new_key_index = index
+        break
+
+if new_key_index is None:
+    raise SystemExit(1)
+
+newline = "\r\n" if "\r\n" in "".join(filtered) else "\n"
+versions_indent = " " * key_indent
+inserted = [f"{versions_indent}versions:{newline}"]
+for version in versions_text.splitlines():
+    if version:
+        inserted.append(f"{versions_indent}  - {version}{newline}")
+filtered[new_key_index + 1:new_key_index + 1] = inserted
+
+with open(temp_file, "w", encoding="utf-8", newline="") as destination:
+    destination.writelines(filtered)
+PY
+  then
     rm -f "${temp_file}"
     echo "[${app_dir}] Could not synchronize versions in data.yml." >&2
     return 1
