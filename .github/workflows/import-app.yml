@@ -53,7 +53,9 @@ jobs:
             exit 1
           fi
           TARGET_KEY="${APP_KEY}"
-          if [[ "${TARGET_KEY}" != *-custom ]]; then
+          if [[ "${APP_KEY}" == "bitwarden" ]]; then
+            TARGET_KEY="vaultwarden-custom"
+          elif [[ "${TARGET_KEY}" != *-custom ]]; then
             TARGET_KEY="${TARGET_KEY}-custom"
           fi
 
@@ -133,6 +135,8 @@ jobs:
                       lines[index] = line[shift:]
 
           def add_suffix(value):
+              if source_key == "bitwarden":
+                  return "Vaultwarden-custom"
               quote = value[0] if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'" else ""
               name = value[1:-1] if quote else value
               if not name.endswith("-custom"):
@@ -353,7 +357,9 @@ jobs:
         run: |
           set -euo pipefail
           TARGET_KEY="${APP_KEY}"
-          if [[ "${TARGET_KEY}" != *-custom ]]; then
+          if [[ "${APP_KEY}" == "bitwarden" ]]; then
+            TARGET_KEY="vaultwarden-custom"
+          elif [[ "${TARGET_KEY}" != *-custom ]]; then
             TARGET_KEY="${TARGET_KEY}-custom"
           fi
           git add -A -- apps/

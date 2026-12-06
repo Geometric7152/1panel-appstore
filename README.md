@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | [EdgeEver](apps/edgeever-custom) | 自托管笔记与知识管理工作区，支持多端同步、网页剪藏及 AI/MCP 协作。 | 8787 |
 | [Blinko](apps/blinko-custom) | 开源自托管的个人轻量笔记工具，数据库地址可手动配置。 | 1111 |
-| [Bitwarden](apps/bitwarden-custom) | 基于 Vaultwarden 的自托管密码管理服务，兼容 Bitwarden 客户端，可设置是否允许新用户注册。 | 40031 |
+| [Vaultwarden](apps/vaultwarden-custom) | 自托管的密码管理服务，兼容 Bitwarden 客户端，可设置是否允许新用户注册。 | 40031 |
 | [cloudflared](apps/cloudflared-custom) | Cloudflare Tunnel 客户端，通过令牌连接 Cloudflare Tunnel。 | 无（出站隧道） |
 | [Syncthing](apps/syncthing-custom) | 开源点对点文件同步工具，可在授权设备间同步指定文件夹，支持局域网自动发现、加密传输、跨网络中继及可选文件版本管理，无需中心云盘。 | 8384 |
 | [Vaultwarden-pg](apps/vaultwarden-pg-custom) | 兼容 Bitwarden 客户端的轻量自托管密码服务，需连接外部 PostgreSQL。 | 8080 |
@@ -59,7 +59,7 @@ cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
    - **ref**: 可选的分支或标签;留空时使用该仓库的默认分支。
 3. 点击绿色的 **Run workflow** 按钮开始导入。
 
-流程只拉取所选的一个应用,不会定时运行。导入到本仓库时会自动在应用目录名和应用 key 后添加 `-custom`,例如 `bitwarden` 会保存为 `apps/bitwarden-custom`;导入结果会提交到当前仓库。之后现有的自动更新流程会继续检查该应用的 Docker 镜像版本。此流程不会持续同步上游商店对应用配置的后续修改。服务器端再按上面的计划任务拉取本仓库,并在 1Panel 中同步本地应用。
+流程只拉取所选的一个应用,不会定时运行。导入到本仓库时会自动在应用目录名和应用 key 后添加 `-custom`;官方商店的 `bitwarden` 会映射为 `apps/vaultwarden-custom`,其他应用按原始目录名添加后缀。导入结果会提交到当前仓库。之后现有的自动更新流程会继续检查该应用的 Docker 镜像版本。此流程不会持续同步上游商店对应用配置的后续修改。服务器端再按上面的计划任务拉取本仓库,并在 1Panel 中同步本地应用。
 
 ## 新增应用
 

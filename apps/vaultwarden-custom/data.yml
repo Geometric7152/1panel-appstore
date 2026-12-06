@@ -1,13 +1,13 @@
-name: Bitwarden-custom
+name: Vaultwarden-custom
 tags:
     - 实用工具
 title: 开源的密码管理服务
 description: 开源的密码管理服务
 additionalProperties:
-  key: bitwarden-custom
+  key: vaultwarden-custom
   versions:
     - 1.37.5-alpine
-  name: Bitwarden-custom
+  name: Vaultwarden-custom
   tags:
       - Tool
   shortDescZh: 开源的密码管理服务
