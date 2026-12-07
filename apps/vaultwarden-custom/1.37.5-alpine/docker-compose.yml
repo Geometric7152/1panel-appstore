@@ -1,6 +1,8 @@
+
 networks:
     1panel-network:
         external: true
+
 services:
     vaultwarden-pg-custom:
         container_name: ${CONTAINER_NAME}
