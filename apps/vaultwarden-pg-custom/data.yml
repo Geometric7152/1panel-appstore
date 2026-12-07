@@ -1,0 +1,40 @@
+name: Vaultwarden-PG-custom
+tags:
+    - 实用工具
+title: 连接远程 PostgreSQL 的开源密码管理服务
+description: 连接远程 PostgreSQL 存储数据的开源密码管理服务
+additionalProperties:
+  key: vaultwarden-pg-custom
+  versions:
+    - latest-alpine
+    - 1.37.5-alpine
+  name: Vaultwarden-PG-custom
+  tags:
+      - Tool
+  shortDescZh: 连接远程 PostgreSQL 存储数据的开源密码管理服务
+  shortDescEn: Open source password management service connected to remote PostgreSQL
+  description:
+      en: Open source password management service connected to a remote PostgreSQL database
+      es-es: Servicio de gestión de contraseñas de código abierto conectado a PostgreSQL remoto
+      fa: 'سرویس متن باز مدیریت رمز عبور متصل به PostgreSQL راه دور'
+      ja: リモートPostgreSQLに接続するオープンソースのパスワード管理サービス
+      ms: Perkhidmatan pengurusan kata laluan sumber terbuka yang disambungkan ke PostgreSQL jauh
+      pt-br: Serviço de gerenciamento de senhas de código aberto conectado a PostgreSQL remoto
+      ru: Открытый сервис управления паролями с подключением к удаленному PostgreSQL
+      ko: 원격 PostgreSQL에 연결하는 오픈 소스 비밀번호 관리 서비스
+      zh-Hant: 連接遠端 PostgreSQL 儲存資料的開源密碼管理服務
+      zh: 连接远程 PostgreSQL 存储数据的开源密码管理服务
+      tr: Uzak PostgreSQL'e bağlanan açık kaynaklı parola yönetim hizmeti
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: true
+  website: https://bitwarden.com/
+  github: https://github.com/dani-garcia/vaultwarden
+  document: https://github.com/dani-garcia/vaultwarden/wiki
+  architectures:
+    - amd64
+    - arm64
+    - arm/v7
+    - arm/v6
