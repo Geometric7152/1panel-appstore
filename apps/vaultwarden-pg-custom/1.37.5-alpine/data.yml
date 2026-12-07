@@ -1,3 +1,4 @@
+
 additionalProperties:
   formFields:
     - default: 40032
@@ -8,6 +9,19 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
+      label:
+        en: Port
+        es-es: Puerto
+        fa: 'پورت'
+        ja: ポート
+        ms: Port
+        pt-br: Porta
+        ru: Порт
+        ko: 포트
+        zh-Hant: 埠
+        zh: 端口
+        tr: Bağlantı Noktası
+
     - default: "true"
       edit: true
       envKey: SIGNUPS_ALLOWED
@@ -20,6 +34,7 @@ additionalProperties:
           value: "true"
         - label: 禁止
           value: "false"
+
     - default: ""
       edit: true
       envKey: PANEL_DB_HOST
@@ -27,7 +42,8 @@ additionalProperties:
       labelZh: 远程 PostgreSQL 主机地址
       required: true
       type: text
-    - default: "5432"
+
+    - default: 5432
       edit: true
       envKey: PANEL_DB_PORT
       labelEn: PostgreSQL Port
@@ -35,9 +51,11 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    - default: "require"
+
+    - default: require
+      edit: true
       envKey: PANEL_DB_SSL_MODE
-      labelEn: PostgreSQL Connection Encryption
+      labelEn: PostgreSQL SSL Mode
       labelZh: PostgreSQL 连接加密
       required: true
       type: select
@@ -46,23 +64,35 @@ additionalProperties:
           value: require
         - label: 不加密
           value: disable
-    - default: "vaultwarden"
+
+    - default: vaultwarden
+      edit: true
       envKey: PANEL_DB_NAME
       labelEn: Database Name
       labelZh: 数据库名
       required: true
-      rule: paramCommon
       type: text
-    - default: "vaultwarden"
+
+    - default: vaultwarden
+      edit: true
       envKey: PANEL_DB_USER
       labelEn: Database User
       labelZh: 数据库用户
       required: true
-      rule: paramCommon
       type: text
+
     - default: ""
+      edit: true
       envKey: PANEL_DB_USER_PASSWORD
       labelEn: Database Password
       labelZh: 数据库密码
       required: true
+      type: password
+
+    - default: ""
+      edit: true
+      envKey: ADMIN_TOKEN
+      labelEn: Admin Panel Token
+      labelZh: 管理后台访问令牌
+      required: false
       type: password
