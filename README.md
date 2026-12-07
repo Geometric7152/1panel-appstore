@@ -12,6 +12,7 @@
 | [Blinko](apps/blinko-custom) | 开源自托管的个人轻量笔记工具，数据库地址可手动配置。 | 1111 |
 | [Memos](apps/memos-custom) | 隐私优先的轻量级自托管笔记服务，支持 Markdown 和笔记分享。 | 5230 |
 | [Vaultwarden](apps/vaultwarden-custom) | 自托管的密码管理服务，兼容 Bitwarden 客户端，可设置是否允许新用户注册。 | 40031 |
+| [Vaultwarden-PG](apps/vaultwarden-pg-custom) | 连接远程 PostgreSQL 的 Vaultwarden（不安装 PG），支持配置是否允许新用户注册和连接加密。 | 40032 |
 | [AdGuard Home](apps/adguardhome-custom) | 网络级广告、跟踪器和恶意网站拦截 DNS 服务，支持家庭网络保护与自定义规则。 | 23001（初始设置）/ 23000（Web）/ 20053（DNS） |
 | [cloudflared](apps/cloudflared-custom) | Cloudflare Tunnel 客户端，通过令牌连接 Cloudflare Tunnel。 | 无（出站隧道） |
 | [Syncthing](apps/syncthing-custom) | 开源点对点文件同步工具，可在授权设备间同步指定文件夹，支持局域网自动发现、加密传输、跨网络中继及可选文件版本管理，无需中心云盘。 | 8384 |
