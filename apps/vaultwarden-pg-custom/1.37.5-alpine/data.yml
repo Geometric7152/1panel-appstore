@@ -39,7 +39,7 @@ additionalProperties:
       edit: true
       envKey: PANEL_DB_HOST
       labelEn: Remote PostgreSQL Host
-      labelZh: 远程 PostgreSQL 主机地址
+      labelZh: PostgreSQL 主机地址
       required: true
       type: text
 
