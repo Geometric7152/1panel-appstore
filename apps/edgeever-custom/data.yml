@@ -7,6 +7,7 @@ additionalProperties:
     - 2.40.0
     - 2.43.0
     - 2.45.0
+    - 2.46.0
   name: EdgeEver-custom
   tags:
     - Tool

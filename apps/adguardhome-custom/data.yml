@@ -8,6 +8,7 @@ additionalProperties:
     versions:
       - latest
       - 1.0.1
+      - 1.0.2
     name: AdGuardHome-custom
     tags:
         - Security
