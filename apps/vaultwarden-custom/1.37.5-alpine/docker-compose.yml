@@ -4,6 +4,7 @@ services:
     restart: always
     environment:
       SIGNUPS_ALLOWED: "${SIGNUPS_ALLOWED}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN}"
     networks:
       - 1panel-network
     ports:
