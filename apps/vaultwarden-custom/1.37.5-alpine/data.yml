@@ -1,6 +1,6 @@
 additionalProperties:
   formFields:
-    - default: 40031
+    - default: 40032
       edit: true
       envKey: PANEL_APP_PORT_HTTP
       labelEn: Port
@@ -33,6 +33,60 @@ additionalProperties:
           value: "true"
         - label: 禁止
           value: "false"
+
+    - default: ""
+      edit: true
+      envKey: PANEL_DB_HOST
+      labelEn: Remote PostgreSQL Host
+      labelZh: 远程 PostgreSQL 主机地址
+      required: true
+      type: text
+
+    - default: 5432
+      edit: true
+      envKey: PANEL_DB_PORT
+      labelEn: PostgreSQL Port
+      labelZh: PostgreSQL 端口
+      required: true
+      rule: paramPort
+      type: number
+
+    - default: require
+      edit: true
+      envKey: PANEL_DB_SSL_MODE
+      labelEn: PostgreSQL SSL Mode
+      labelZh: PostgreSQL 连接加密
+      required: true
+      type: select
+      values:
+        - label: 加密(推荐)
+          value: require
+        - label: 不加密
+          value: disable
+
+    - default: vaultwarden
+      edit: true
+      envKey: PANEL_DB_NAME
+      labelEn: Database Name
+      labelZh: 数据库名
+      required: true
+      type: text
+
+    - default: vaultwarden
+      edit: true
+      envKey: PANEL_DB_USER
+      labelEn: Database User
+      labelZh: 数据库用户
+      required: true
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: PANEL_DB_USER_PASSWORD
+      labelEn: Database Password
+      labelZh: 数据库密码
+      required: true
+      type: password
 
     - default: ""
       edit: true
