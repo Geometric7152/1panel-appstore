@@ -33,3 +33,11 @@ additionalProperties:
           value: "true"
         - label: 禁止
           value: "false"
+
+    - default: ""
+      edit: true
+      envKey: ADMIN_TOKEN
+      labelEn: Admin Token (optional)
+      labelZh: 管理页令牌(选填)
+      required: false
+      type: text
