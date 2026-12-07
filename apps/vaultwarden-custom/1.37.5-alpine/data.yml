@@ -1,3 +1,4 @@
+
 additionalProperties:
   formFields:
     - default: 40032
@@ -59,7 +60,7 @@ additionalProperties:
       required: true
       type: select
       values:
-        - label: 加密(推荐)
+        - label: 加密（推荐）
           value: require
         - label: 不加密
           value: disable
@@ -91,7 +92,7 @@ additionalProperties:
     - default: ""
       edit: true
       envKey: ADMIN_TOKEN
-      labelEn: Admin Token (optional)
-      labelZh: 管理页令牌(选填)
+      labelEn: Admin Panel Token
+      labelZh: 管理后台访问令牌
       required: false
-      type: text
+      type: password
