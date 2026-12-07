@@ -1,7 +1,7 @@
 
 additionalProperties:
   formFields:
-    - default: 40032
+    - default: 40031
       edit: true
       envKey: PANEL_APP_PORT_HTTP
       labelEn: Port
