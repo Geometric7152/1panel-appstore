@@ -1,4 +1,3 @@
-
 networks:
     1panel-network:
         external: true
@@ -12,9 +11,10 @@ services:
                     cpus: ${CPUS}
                     memory: ${MEMORY_LIMIT}
         environment:
-            DATABASE_URL: postgresql://${PANEL_DB_USER}@${PANEL_DB_HOST}:${PANEL_DB_PORT}/${PANEL_DB_NAME}
+            DATABASE_URL: postgresql://${PANEL_DB_USER}:${PANEL_DB_USER_PASSWORD}@${PANEL_DB_HOST}:${PANEL_DB_PORT}/${PANEL_DB_NAME}?sslmode=${PANEL_DB_SSL_MODE}&sslrootcert=/etc/ssl/certs/pg-ca.crt
             PGPASSWORD: ${PANEL_DB_USER_PASSWORD}
             PGSSLMODE: ${PANEL_DB_SSL_MODE}
+            PGSSLROOTCERT: /etc/ssl/certs/pg-ca.crt
             SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED}
             ADMIN_TOKEN: ${ADMIN_TOKEN}
         image: vaultwarden/server:1.37.5-alpine
@@ -27,3 +27,4 @@ services:
         restart: always
         volumes:
             - ./data:/data
+            - ./ca.crt:/etc/ssl/certs/pg-ca.crt:ro
