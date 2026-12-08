@@ -1,34 +1,34 @@
-name: Vaultwarden-PG-custom
+name: Vaultwarden-custom
 tags:
     - 实用工具
-title: 连接远程 PostgreSQL 的开源密码管理服务
-description: 连接远程 PostgreSQL 存储数据的开源密码管理服务
+title: 开源的密码管理服务
+description: 开源的密码管理服务
 additionalProperties:
-  key: vaultwarden-pg-custom
+  key: vaultwarden-custom
   versions:
     - latest-alpine
     - 1.37.5-alpine
-  name: Vaultwarden-PG-custom
+  name: Vaultwarden-custom
   tags:
       - Tool
-  shortDescZh: 连接远程 PostgreSQL 存储数据的开源密码管理服务
-  shortDescEn: Open source password management service connected to remote PostgreSQL
+  shortDescZh: 开源的密码管理服务
+  shortDescEn: Open source password management service
   description:
-      en: Open source password management service connected to a remote PostgreSQL database
-      es-es: Servicio de gestión de contraseñas de código abierto conectado a PostgreSQL remoto
-      fa: 'سرویس متن باز مدیریت رمز عبور متصل به PostgreSQL راه دور'
-      ja: リモートPostgreSQLに接続するオープンソースのパスワード管理サービス
-      ms: Perkhidmatan pengurusan kata laluan sumber terbuka yang disambungkan ke PostgreSQL jauh
-      pt-br: Serviço de gerenciamento de senhas de código aberto conectado a PostgreSQL remoto
-      ru: Открытый сервис управления паролями с подключением к удаленному PostgreSQL
-      ko: 원격 PostgreSQL에 연결하는 오픈 소스 비밀번호 관리 서비스
-      zh-Hant: 連接遠端 PostgreSQL 儲存資料的開源密碼管理服務
-      zh: 连接远程 PostgreSQL 存储数据的开源密码管理服务
-      tr: Uzak PostgreSQL'e bağlanan açık kaynaklı parola yönetim hizmeti
+      en: Open source password management service
+      es-es: De código abierto password gestión service
+      fa: 'سرویس متن باز مدیریت رمز عبور'
+      ja: オープンソースのパスワード管理サービス
+      ms: Perkhidmatan pengurusan kata laluan sumber terbuka
+      pt-br: Serviço de gerenciamento de senhas de código aberto
+      ru: Открытое программное обеспечение для управления паролями
+      ko: 오픈 소스 비밀번호 관리 서비스
+      zh-Hant: 開源密碼管理服務
+      zh: 开源密码管理服务
+      tr: Açık kaynaklı password yönetim hizmet
   type: website
   crossVersionUpdate: true
   limit: 0
-  recommend: 0
+  recommend: 310
   batchInstallSupport: true
   website: https://bitwarden.com/
   github: https://github.com/dani-garcia/vaultwarden
