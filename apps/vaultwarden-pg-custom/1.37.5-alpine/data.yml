@@ -35,59 +35,36 @@ additionalProperties:
           value: "false"
 
     - default: ""
-      edit: true
-      envKey: PANEL_DB_HOST
-      labelEn: Remote PostgreSQL Host
-      labelZh: PostgreSQL 主机地址
+      envKey: PANEL_POSTGRES_SERVICE
+      key: postgresql
+      labelEn: Database Service (PostgreSQL)
+      labelZh: 数据库服务 (PostgreSQL)
       required: true
-      type: text
-
-    - default: 5432
-      edit: true
-      envKey: PANEL_DB_PORT
-      labelEn: PostgreSQL Port
-      labelZh: PostgreSQL 端口
-      required: true
-      rule: paramPort
-      type: number
-
-    - default: verify-full
-      edit: true
-      envKey: PANEL_DB_SSL_MODE
-      labelEn: PostgreSQL SSL Mode
-      labelZh: PostgreSQL 连接加密
-      required: true
-      type: select
-      values:
-        - label: 严格验证（verify-full）
-          value: verify-full
-        - label: 加密（require）
-          value: require
-        - label: 不加密（disable）
-          value: disable
+      type: service
 
     - default: vaultwarden
-      edit: true
       envKey: PANEL_DB_NAME
       labelEn: Database Name
       labelZh: 数据库名
       required: true
+      rule: paramCommon
       type: text
 
     - default: vaultwarden
-      edit: true
       envKey: PANEL_DB_USER
       labelEn: Database User
       labelZh: 数据库用户
       required: true
+      rule: paramCommon
       type: text
 
     - default: ""
-      edit: true
       envKey: PANEL_DB_USER_PASSWORD
       labelEn: Database Password
       labelZh: 数据库密码
+      random: true
       required: true
+      rule: paramComplexity
       type: password
 
     - default: ""
