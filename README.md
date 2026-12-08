@@ -42,7 +42,7 @@ cd /opt
 if [ -d 1panel-apps ]; then
   git -C 1panel-apps pull
 else
-  git clone https://github.com/Geometric7152/1panel-appstore.git 1panel-apps
+  git clone https://github.com/liangyuan33/1panel-appstore.git 1panel-apps
 fi
 mkdir -p /opt/1panel/resource/apps/local
 cp -r /opt/1panel-apps/apps/* /opt/1panel/resource/apps/local/
