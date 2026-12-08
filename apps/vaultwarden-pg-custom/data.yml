@@ -1,4 +1,4 @@
-name: Vaultwarden-PG-custom
+name: Vaultwarden-pg-custom
 tags:
     - 实用工具
 title: 基于 PostgreSQL 的密码管理服务
@@ -8,7 +8,7 @@ additionalProperties:
   versions:
     - latest-alpine
     - 1.37.5-alpine
-  name: Vaultwarden-PG-custom
+  name: Vaultwarden-pg-custom
   tags:
       - Tool
   shortDescZh: 基于 PostgreSQL 的密码管理服务
