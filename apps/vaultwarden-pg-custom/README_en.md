@@ -1,17 +1,17 @@
 ## Introduction
 
-**Vaultwarden-PG** is a self-hosted Vaultwarden password service that connects to a remote PostgreSQL database and is compatible with Bitwarden clients. This app does not install or start a PostgreSQL container.
+**Vaultwarden** is an open-source, self-hosted password server written in Rust that implements an API compatible with Bitwarden clients. Users can connect official Bitwarden apps and browser extensions to this self-hosted server.
 
-Before installation, prepare a remote PostgreSQL database that is reachable from the Vaultwarden container, and create the database and its user. Enter the remote PostgreSQL host, port, database name, username, and password during installation.
+After deployment, configure official Bitwarden apps and browser extensions to use the self-hosted server address.
 
-PostgreSQL connections are encrypted by default (`require`). If the remote database does not support TLS, you can select the unencrypted option during installation.
+## Features
 
-Attachments and other files remain in the application's `data` directory; PostgreSQL is used for database records. After deployment, configure your Bitwarden clients to use this service's URL.
-
-## Signups
-
-You can choose whether to allow new user registrations during installation. Consider disabling signups after creating your users.
-
-## Backups
-
-Back up both the PostgreSQL database and the application's `data` directory.
+- **Password Storage and Autofill**: Bitwarden securely stores your usernames and passwords, so you don't need to remember them. It also provides autofill capabilities to automatically input credentials when logging into websites.
+- **Secure Password Generator**: Bitwarden includes a built-in password generator to create complex, random passwords, enhancing the security of your online accounts.
+- **Encrypted Storage**: All passwords and sensitive information are stored with the highest level of encryption, ensuring that only you can access and unlock your data.
+- **Cross-Platform Support**: Bitwarden offers desktop apps, mobile apps, and web extensions, supporting various operating systems and browsers, allowing you to access your passwords seamlessly across devices.
+- **Automatic Syncing**: Clients sync vault data through the configured Vaultwarden server.
+- **Team and Family Sharing**: Bitwarden allows you to create shared vaults for securely sharing sensitive information with family members or team members while maintaining privacy.
+- **Security Audit**: Bitwarden can analyze your vault, offering recommendations on password strength and reuse to help improve account security.
+- **Two-Factor Authentication (2FA) Support**: Bitwarden supports multiple two-step verification methods, adding an extra layer of security to your account.
+- **Open Source and Self-Hosting Options**: As an open-source project, Bitwarden provides options for self-hosting, giving you greater control and security over your data.
